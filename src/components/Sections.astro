@@ -82,10 +82,6 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонок и подарочный ящик" loading="lazy" width="2000" height="780">
   </figure>
   <div class="wrap">
-    <div class="ftiles">
-      <figure class="ft rv"><img src={u('img/barrels.webp')} alt="Деревянные бочонки «Красное Золото»" loading="lazy" width="1200" height="800"><figcaption><strong>Бочонки</strong><span>традиционный формат</span></figcaption></figure>
-      <figure class="ft rv"><img src={u('img/line.webp')} alt="Банки с икрой на производственной линии" loading="lazy" width="1200" height="800"><figcaption><strong>Фасовка</strong><span>современный комплекс</span></figcaption></figure>
-    </div>
     <div class="tabs" role="tablist">
       {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
     </div>
