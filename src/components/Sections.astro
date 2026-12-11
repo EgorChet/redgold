@@ -29,7 +29,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 <main id="top">
 <section class="hero">
   <div class="hv" aria-hidden="true">
-    <img class="hp" src={u('img/hero-poster.webp')} srcset={`${u('img/hero-poster-m.webp')} 640w, ${u('img/hero-poster.webp')} 1280w`} sizes="100vw" alt="" width="1280" height="720" fetchpriority="high">
+    <picture><source media="(max-width:759px)" srcset={u('img/hero-poster-m.webp')} width="406" height="720"><img class="hp" src={u('img/hero-poster.webp')} alt="" width="1280" height="720" fetchpriority="high"></picture>
     <video id="hvid" muted loop playsinline preload="none" data-src={u('video/hero.mp4')} data-src-m={u('video/hero-m.mp4')}></video>
   </div>
   <div class="wrap hg">
