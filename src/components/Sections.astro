@@ -66,6 +66,11 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       <figure class="rv"><img src={u('img/line.webp')} alt="Банки с икрой на конвейере" loading="lazy" width="900" height="643"><figcaption>Контроль</figcaption></figure>
       <figure class="rv"><img src={u('img/barrels.webp')} alt="Деревянные бочонки «Красное Золото»" loading="lazy" width="900" height="643"><figcaption>Бочонки</figcaption></figure>
     </div>
+    <div class="strip s3">
+      <figure class="rv"><img src={u('img/plant-1.webp')} alt="Конвейер фасовки красной икры" loading="lazy" width="1200" height="857"><figcaption>Фасовка</figcaption></figure>
+      <figure class="rv"><img src={u('img/plant-2.webp')} alt="Банки с икрой на линии закрутки" loading="lazy" width="1200" height="857"><figcaption>Линия</figcaption></figure>
+      <figure class="rv"><img src={u('img/plant-3.webp')} alt="Сотрудница на линии наполнения банок" loading="lazy" width="1200" height="857"><figcaption>Наполнение</figcaption></figure>
+    </div>
     <div class="steps">
       {steps.map((s, i) => (
         <article class="step rv"><b>{String(i + 1).padStart(2, '0')}</b><h3>{s[0]}</h3><small>{s[1]}</small><p>{s[2]}</p></article>
@@ -77,6 +82,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 <section id="collection" class="alt">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow rv">коллекция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
+    <figure class="wideimg rv"><img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонки" loading="lazy" width="1200" height="857"></figure>
     <div class="tabs" role="tablist">
       {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
     </div>
@@ -112,6 +118,13 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       <div class="fact rv"><b>A · B1 · B2 · E · PP</b><span>витамины, а также калий, кальций, магний, натрий, железо и фосфор</span></div>
       <div class="fact rv"><b>−6…−1 °C</b><span>температура хранения; срок годности 12 месяцев</span></div>
     </div>
+  </div>
+</section>
+
+<section class="gal">
+  <div class="wrap strip s2">
+    <figure class="rv"><img src={u('img/assort-2.webp')} alt="Коллекция упаковки «Красное Золото» и «Тунгутун»" loading="lazy" width="1200" height="857"><figcaption>Коллекция</figcaption></figure>
+    <figure class="rv"><img src={u('img/crab.webp')} alt="Красная икра в раковинах рядом с камчатским крабом" loading="lazy" width="1200" height="857"><figcaption>Икра и морепродукты</figcaption></figure>
   </div>
 </section>
 
@@ -155,6 +168,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       <h2>Уверенное движение <em>вверх</em></h2>
       <p>Мы предлагаем интересную работу в динамично развивающейся компании.</p>
       <p><a class="btn" href="mailto:info@redgold.ru?subject=Резюме">Направить резюме</a></p>
+      <figure class="pic rv teamph"><img src={u('img/team.webp')} alt="Команда «Красного Золота» на переговорах" loading="lazy" width="1200" height="857"></figure>
     </div>
     <ul class="chips big rv">
       <li>Официальное трудоустройство по ТК</li><li>Стабильная зарплата и система бонусов</li><li>Бесплатные обучение, тренинги и семинары</li><li>Корпоративные мероприятия</li><li>Вкусные бесплатные комплексные обеды</li>
