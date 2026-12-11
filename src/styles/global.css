@@ -295,7 +295,7 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
 .flip .fhint{position:absolute;z-index:2;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(14,12,10,.6);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:18px}
 .flip .fb{transform:rotateY(180deg);background:linear-gradient(160deg,#2a2218,#17130e);padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;justify-content:center}
 .flip .fb b{font-size:44px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.04em}
-.flip .fb h3{margin:14px 0 2px}.flip .fb small{margin-bottom:12px}
+.flip .fh{display:block;font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#fff;margin:14px 0 2px}.flip .fb h3{margin:14px 0 2px}.flip .fb small{margin-bottom:12px}
 .flip .fb p{font-size:15px;line-height:1.6;color:#d9d3c8}
 @media(prefers-reduced-motion:reduce){.flip .fi{transition:none}}
 @media(max-width:700px){.flip{aspect-ratio:16/11}}
@@ -370,4 +370,45 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
  .card{border-radius:16px}
  .card b{font-size:14.5px;margin:10px 12px 0}
  .card span{font-size:12px;margin:4px 12px 12px}
+}
+
+/* ===== mobile audit fixes ===== */
+.swipe-hint,.mob-only,.note .tc,.nav .mc{display:none}
+.pt.act b{opacity:1;transform:translateX(-50%)}
+.pt:after{content:"";position:absolute;inset:-14px;border-radius:50%}
+.cities{display:none}
+@media(hover:none){.note .hv{display:none}.note .tc{display:inline}}
+@media(max-width:760px){
+ /* общий: подсказка листания */
+ .swipe-hint{display:block;margin:16px 0 0;font-size:13px;color:var(--dim);font-weight:600}
+ .bcards .swipe-hint{color:#8a6a2f;margin:0 0 12px}
+ /* стандарт: фото не на весь экран */
+ .pic.tall,.pic.tall img{min-height:0}
+ .pic.tall img{aspect-ratio:4/3;height:auto}
+ /* этапы: горизонтальная лента со свайпом */
+ .steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px calc(-1*clamp(18px,4.5vw,40px)) 0;padding:4px clamp(18px,4.5vw,40px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .steps::-webkit-scrollbar{display:none}
+ .steps .flip{flex:0 0 82%;aspect-ratio:4/5;scroll-snap-align:center}
+ .flip .fb p{font-size:15px}
+ /* каталог: две строки, листаются вбок */
+ .bcards .cgrid{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-template-columns:none;grid-auto-columns:44%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(18px,4.5vw,40px));padding:2px clamp(18px,4.5vw,40px) 10px;scrollbar-width:none}
+ .bcards .cgrid::-webkit-scrollbar{display:none}
+ .bcards .cgrid,.steps{scroll-padding-inline:clamp(18px,4.5vw,40px)}
+ .bcards .card{scroll-snap-align:start}
+ .bcards .card:hover{transform:none}
+ .card .w{font-size:12px}
+ .card span{font-size:12.5px}
+ /* полоса с облаками ниже */
+ .band.tall{height:58svh;min-height:360px}
+ /* география: города списком */
+ .cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center}
+ .cities li{font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--dim)}
+ /* карьера: кнопка после текста */
+ #career .head .btn{display:none}
+ .mob-only{display:inline-flex;margin-top:18px}
+ /* контакты: удобные тап-цели */
+ a.bigl{padding:8px 0;font-size:22px}
+ /* меню: контакты внизу */
+ .nav.open .links .mc{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding:24px 0 calc(16px + env(safe-area-inset-bottom))}
+ .nav.open .links .mc a{border:0;padding:8px 0;font-size:18px;font-weight:700;color:var(--gold)}
 }

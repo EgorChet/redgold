@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { u } from '../lib/url.js';
-import { products, species, news, steps } from '../data/site.js';
+import { products, species, news, steps, points } from '../data/site.js';
 import { catalog, facts } from '../data/catalog.js';
 const dir = path.join(process.cwd(), 'public', 'img', 'partners');
 const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.png') && !/^(Logo|ikrarazmer)/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
@@ -19,6 +19,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <a class="brand" href="#top" aria-label="Красное Золото"><img src={u('img/brand.webp')} alt="Красное Золото" width="150" height="150"></a>
     <nav class="links" id="links">
       {links.map((l) => <a href={l[0]}>{l[1]}</a>)}
+      <div class="mc"><a href="tel:+74951282424">+7 (495) 128-24-24</a><a href="mailto:info@redgold.ru">info@redgold.ru</a></div>
     </nav>
     <a class="btn sm" href="#contact">Прайс-лист</a>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
@@ -52,7 +53,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section id="standard" class="alt">
   <div class="wrap two">
-    <figure class="pic tall rv"><img src={u('img/ice.webp')} alt="Красная икра в стеклянной банке на льду" loading="lazy" width="1200" height="857"></figure>
+    <figure class="pic tall rv"><img src={u('img/plant-3.webp')} alt="Фасовка икры на производстве «Красное Золото»" loading="lazy" width="1200" height="857"></figure>
     <div class="rv">
       <div class="eyebrow">премиальный стандарт</div>
       <h2>Мы контролируем каждый <em>этап</em></h2>
@@ -66,12 +67,13 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   <div class="wrap">
     <div class="eyebrow rv">наш главный принцип</div>
     <h2 class="rv">От улова до <em>полки</em></h2>
+    <p class="swipe-hint" aria-hidden="true">Листайте → · нажмите на карточку</p>
     <div class="steps">
       {steps.map((s, i) => (
         <button type="button" class="flip rv" aria-pressed="false" aria-label={`${s[0]}: подробнее`}>
           <span class="fi">
             <span class="ff"><img src={u(`img/${stepImg[i]}`)} alt="" loading="lazy" width="900" height="643"><span class="fcap"><b>{String(i + 1).padStart(2, '0')}</b><h3>{s[0]}</h3><small>{s[1]}</small></span><i class="fhint" aria-hidden="true">↻</i></span>
-            <span class="fb"><b>{String(i + 1).padStart(2, '0')}</b><h3>{s[0]}</h3><small>{s[1]}</small><p>{s[2]}</p></span>
+            <span class="fb"><b>{String(i + 1).padStart(2, '0')}</b><strong class="fh">{s[0]}</strong><small>{s[1]}</small><p>{s[2]}</p></span>
           </span>
         </button>
       ))}
@@ -98,6 +100,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       </div>
       <div class="bcards" style={`--cbg:url(${u("img/card-bg.webp")})`}>
         <div class="wrap">
+          <p class="swipe-hint" aria-hidden="true">{catalog[g].length} позиций · листайте →</p>
           <div class="grid cgrid">
             {catalog[g].map((p) => (
               <a class="card" href="#contact" data-pm data-src={u(`img/${p[0]}`)} data-t={p[1]} data-w={p[2]} data-p={p[3]} data-b={g} data-nf={p[0] === 'cat-29.webp' ? '1' : ''}><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
@@ -107,11 +110,6 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       </div>
     </div>
   ))}
-  <div class="wrap">
-    <dl class="pfacts">
-      {facts.map((f) => (<div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>))}
-    </dl>
-  </div>
 </section>
 
 
@@ -167,7 +165,8 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <div class="eyebrow rv">география присутствия</div>
     <h2 class="rv">От Камчатки до <em>Лимы</em></h2>
     <div class="map rv" id="map"><img src={u('img/map.png')} alt="Карта присутствия" loading="lazy"></div>
-    <p class="note">Наведите на точку, чтобы увидеть город</p>
+    <p class="note"><span class="hv">Наведите на точку, чтобы увидеть город</span><span class="tc">Нажмите на точку, чтобы увидеть город</span></p>
+    <ul class="cities rv">{points.map((c) => <li>{c[0]}</li>)}</ul>
   </div>
 </section>
 
@@ -202,6 +201,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   <div class="wrap">
     <div class="head"><div><div class="eyebrow rv">карьера</div><h2 class="rv">Уверенное движение <em>вверх</em></h2></div><a class="btn rv" href="mailto:info@redgold.ru?subject=Резюме">Направить резюме</a></div>
     <p class="lead rv">Мы предлагаем интересную работу в динамично развивающейся компании.</p>
+    <a class="btn rv mob-only" href="mailto:info@redgold.ru?subject=Резюме">Направить резюме</a>
   </div>
   <figure class="bleed rv">
     <img src={u('img/team.webp')} alt="Команда «Красного Золота» на переговорах" loading="lazy" width="2000" height="900">
@@ -227,7 +227,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <div class="rv">
       <p class="hint">Мы работаем только с юридическими лицами и ИП.</p>
       <form id="f">
-        <select aria-label="Форма организации"><option>Юр. лицо</option><option>ИП</option></select><input placeholder="Имя" required><input placeholder="Телефон" required><input type="email" placeholder="Email"><input placeholder="Город или регион"><select aria-label="Планируемый объём закупки"><option value="">Планируемый объём закупки</option><option>от 300 000 руб.</option><option>до 500 000 руб.</option><option>от 500 000 руб.</option></select><textarea placeholder="Дополнительная информация"></textarea>
+        <select aria-label="Форма организации"><option>Юр. лицо</option><option>ИП</option></select><input placeholder="Имя" name="name" autocomplete="name" required><input type="tel" placeholder="Телефон" name="tel" autocomplete="tel" inputmode="tel" required><input type="email" placeholder="Email" name="email" autocomplete="email" inputmode="email"><input placeholder="Город или регион" name="city" autocomplete="address-level2"><select aria-label="Планируемый объём закупки"><option value="">Планируемый объём закупки</option><option>от 300 000 руб.</option><option>до 500 000 руб.</option><option>от 500 000 руб.</option></select><textarea placeholder="Дополнительная информация"></textarea>
         <button class="btn" type="submit">Отправить</button>
         <p class="hint">В этой версии форма никуда не отправляется.</p>
       </form>

@@ -65,6 +65,7 @@ $$('.num b').forEach((el) => {
     const d = document.createElement('div');
     d.className = 'pt' + (i === 0 ? ' hub' : ''); d.style.left = p[1] + '%'; d.style.top = p[2] + '%';
     d.style.setProperty('--d', (i * 0.13) + 's'); d.innerHTML = `<b>${p[0]}</b>`;
+    d.addEventListener('click', () => { const on = !d.classList.contains('act'); els.forEach((x) => x.classList.remove('act')); d.classList.toggle('act', on); });
     map.appendChild(d); return d;
   });
   const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
