@@ -20,3 +20,4 @@ if (metas.length) {
   const f = join(dist, 'index.html'); writeFileSync(f, readFileSync(f, 'utf8').replace('<head>', `<head>${tags}`))
 }
 console.log('postbuild: sitemap, robots, llms.txt', PROD ? '(prod, AI bots allowed)' : '(staging)')
+

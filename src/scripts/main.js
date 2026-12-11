@@ -149,3 +149,35 @@ $('#f').addEventListener('submit', (e) => { e.preventDefault(); e.target.style.d
 
 // ---- flip cards (steps): tap / Enter toggles, hover flips on desktop
 $$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); }));
+
+// ---- "new version available" banner: compares build id with version.json every 5 min / on tab focus
+(function () {
+  const BUILD = typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : '';
+  if (!BUILD) return;
+  const KEY = 'rg-update-dismissed';
+  let shown = false, busy = false;
+  async function check() {
+    if (shown || busy) return;
+    busy = true;
+    try {
+      const r = await fetch(u('version.json'), { cache: 'no-store' });
+      if (!r.ok) return;
+      const latest = (await r.json()).build || '';
+      if (!latest || latest === BUILD || sessionStorage.getItem(KEY) === latest) return;
+      shown = true;
+      const el = document.createElement('div');
+      el.className = 'update-banner';
+      el.setAttribute('role', 'status');
+      el.innerHTML = '<span>Доступна новая версия сайта</span><div><button type="button" class="btn sm" data-a="r">Обновить</button><button type="button" class="btn ghost sm" data-a="d">Не сейчас</button></div>';
+      el.addEventListener('click', (e) => {
+        const a = e.target.closest('button')?.dataset.a;
+        if (a === 'r') { sessionStorage.removeItem(KEY); location.reload(); }
+        if (a === 'd') { sessionStorage.setItem(KEY, latest); el.remove(); shown = false; }
+      });
+      document.body.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('in'));
+    } catch (e) { /* offline */ } finally { busy = false; }
+  }
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check());
+  setInterval(check, 5 * 60 * 1000);
+})();
