@@ -42,10 +42,11 @@ p{color:var(--dim)}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 64px;background:var(--bg);overflow:hidden}
 .hv{position:absolute;inset:0;z-index:0}.hv img,.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hv video{opacity:0;transition:opacity 1.2s}.hv video.on{opacity:1}
-.hv:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.88) 0%,rgba(20,18,16,.6) 45%,rgba(20,18,16,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
-.hero .hg{position:relative;z-index:1;grid-template-columns:minmax(0,640px)}
+.hv:after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,18,16,.9) 0%,rgba(20,18,16,.62) 36%,rgba(20,18,16,0) 62%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.hero .hg{position:relative;z-index:1;grid-template-columns:minmax(0,560px);justify-content:end}
+.hv img,.hv video{object-position:30% center}
 .hg{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,70px);align-items:center;width:100%}
-.hero h1{font-size:clamp(42px,6.2vw,86px);margin:16px 0 20px}
+.hero h1{font-size:clamp(40px,4.9vw,72px);margin:16px 0 20px}
 .sub{font-size:clamp(16px,1.4vw,19px);max-width:520px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .hi{border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 8px rgba(201,163,107,.06)}
@@ -189,7 +190,9 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
  .nav.open{background:var(--bg)}
  .nav.open .links{display:flex;position:fixed;inset:72px 0 0;flex-direction:column;gap:0;background:var(--bg);padding:20px clamp(18px,4.5vw,40px);margin:0}
  .nav.open .links a{padding:18px 0;font-size:22px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.08)}
- .hero{min-height:auto;padding:104px 0 40px}
+ .hero{min-height:100svh;align-items:flex-end;padding:104px 0 36px}
+ .hv:after{background:linear-gradient(0deg,rgba(20,18,16,.95) 0%,rgba(20,18,16,.75) 38%,rgba(20,18,16,0) 70%)}
+ .hero .hg{justify-content:stretch}
  .hg,.two{grid-template-columns:1fr}
  .hi{order:2}
  .nums{grid-template-columns:1fr 1fr}
