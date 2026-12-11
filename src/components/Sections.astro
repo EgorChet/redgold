@@ -90,7 +90,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
     </div>
     {Object.keys(catalog).map((g, i) => (
-      <div class="grid cgrid" data-pane={i} hidden={i !== 0}>
+      <div class="grid cgrid" data-pane={i} hidden={i !== 0} style={`--cbg:url(${u("img/card-bg.webp")})`}>
         {catalog[g].map((p) => (
           <a class="card" href="#contact"><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
         ))}
