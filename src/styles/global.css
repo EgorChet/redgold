@@ -422,3 +422,5 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
  #brand-1 .sc-img img{object-position:20% center}
  #brand-2 .sc-img img{object-position:78% center}
 }
+#collection{padding-bottom:0}
+.bpane+.bpane{margin-top:0}
