@@ -6,7 +6,7 @@ import { products, species, news, steps } from '../data/site.js';
 import { catalog, facts } from '../data/catalog.js';
 const dir = path.join(process.cwd(), 'public', 'img', 'partners');
 const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.png') && !/^(Logo|ikrarazmer)/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection', 'Коллекция'], ['#species', 'Икра'], ['#geo', 'География'], ['#career', 'Карьера'], ['#contact', 'Контакты']];
+const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection', 'Продукция'], ['#species', 'Икра'], ['#geo', 'География'], ['#career', 'Карьера'], ['#contact', 'Контакты']];
 ---
 <header class="nav" id="nav">
   <div class="wrap row">
@@ -30,7 +30,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       <div class="eyebrow">группа компаний · с 1997 года</div>
       <h1 >История изысканного вкуса длиною в <em>четверть века</em></h1>
       <p class="sub">Свежая красная икра из рыбы, выловленной у берегов Камчатки и Сахалина. Без заморозки и пастеризации, с контролем качества на каждом этапе.</p>
-      <div class="cta"><a class="btn" href="#contact">Получить прайс-лист</a><a class="btn ghost" href="#collection">Смотреть коллекцию</a></div>
+      <div class="cta"><a class="btn" href="#contact">Получить прайс-лист</a><a class="btn ghost" href="#collection">Смотреть продукцию</a></div>
     </div>
   </div>
 </section>
@@ -76,7 +76,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section id="collection" class="alt">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow rv">коллекция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
+    <div class="head"><div><div class="eyebrow rv">продукция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
     <figure class="wideimg rv"><img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонки" loading="lazy" width="1200" height="857"></figure>
     <div class="tabs" role="tablist">
       {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
