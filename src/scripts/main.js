@@ -121,3 +121,19 @@ $$('.num b').forEach((el) => {
 // ---- form
 $('#f').addEventListener('submit', (e) => { e.preventDefault(); e.target.style.display = 'none'; $('#ok').style.display = 'block'; });
 
+
+
+// ---- hero video: starts after load, never on reduced motion / data saver / slow links
+(function () {
+  const v = document.getElementById('hvid');
+  if (!v) return;
+  const c = navigator.connection || {};
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
+  const start = () => {
+    v.src = innerWidth < 760 ? v.dataset.srcM : v.dataset.src;
+    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+    v.play().catch(() => {});
+  };
+  if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', () => setTimeout(start, 600));
+  document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : v.classList.contains('on') && v.play().catch(() => {})));
+})();

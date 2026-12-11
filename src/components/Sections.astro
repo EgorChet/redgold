@@ -9,7 +9,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 ---
 <header class="nav" id="nav">
   <div class="wrap row">
-    <a class="brand" href="#top" aria-label="Красное Золото"><b>КРАСНОЕ</b><span>ЗОЛОТО</span></a>
+    <a class="brand" href="#top" aria-label="Красное Золото"><img src={u('img/brand.webp')} alt="Красное Золото" width="150" height="150"></a>
     <nav class="links" id="links">
       {links.map((l) => <a href={l[0]}>{l[1]}</a>)}
     </nav>
@@ -20,14 +20,17 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <main id="top">
 <section class="hero">
+  <div class="hv" aria-hidden="true">
+    <img class="hp" src={u('img/hero-poster.webp')} srcset={`${u('img/hero-poster-m.webp')} 640w, ${u('img/hero-poster.webp')} 1280w`} sizes="100vw" alt="" width="1280" height="720" fetchpriority="high">
+    <video id="hvid" muted loop playsinline preload="none" data-src={u('video/hero.mp4')} data-src-m={u('video/hero-m.mp4')}></video>
+  </div>
   <div class="wrap hg">
     <div class="ht">
       <div class="eyebrow">группа компаний · с 1997 года</div>
-      <h1 >Икра Камчатки и <em>Сахалина</em></h1>
+      <h1 >История изысканного вкуса длиною в <em>четверть века</em></h1>
       <p class="sub">Свежая красная икра из рыбы, выловленной у берегов Камчатки и Сахалина. Без заморозки и пастеризации, с контролем качества на каждом этапе.</p>
       <div class="cta"><a class="btn" href="#contact">Получить прайс-лист</a><a class="btn ghost" href="#collection">Смотреть коллекцию</a></div>
     </div>
-    <div class="hi"><img src={u('img/hero.webp')} alt="Красная икра «Красное Золото» в банках и бочонках" width="1024" height="731" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -56,6 +59,12 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   <div class="wrap">
     <div class="eyebrow rv">наш главный принцип</div>
     <h2 class="rv">От улова до <em>полки</em></h2>
+    <div class="strip">
+      <figure class="rv"><img src={u('img/sea.webp')} alt="Промысловое судно в Охотском море" loading="lazy" width="900" height="643"><figcaption>Улов</figcaption></figure>
+      <figure class="rv"><img src={u('img/factory.webp')} alt="Производственная линия фасовки икры" loading="lazy" width="900" height="643"><figcaption>Производство</figcaption></figure>
+      <figure class="rv"><img src={u('img/line.webp')} alt="Банки с икрой на конвейере" loading="lazy" width="900" height="643"><figcaption>Контроль</figcaption></figure>
+      <figure class="rv"><img src={u('img/barrels.webp')} alt="Деревянные бочонки «Красное Золото»" loading="lazy" width="900" height="643"><figcaption>Бочонки</figcaption></figure>
+    </div>
     <div class="steps">
       {steps.map((s, i) => (
         <article class="step rv"><b>{String(i + 1).padStart(2, '0')}</b><h3>{s[0]}</h3><small>{s[1]}</small><p>{s[2]}</p></article>

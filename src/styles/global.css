@@ -26,7 +26,9 @@ p{color:var(--dim)}
 .nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,box-shadow .4s}
 .nav .row{display:flex;align-items:center;gap:26px;height:72px}
 .nav.s{background:rgba(31,31,31,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.brand{display:flex;flex-direction:column;line-height:1;font-weight:800;letter-spacing:.14em;font-size:15px}
+.brand{display:flex;align-items:center}.brand img{height:60px;width:auto}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(28px,4vw,44px)}.strip figure{margin:0;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.brand img{height:50px}}
 .brand span{color:var(--gold);font-size:12px;letter-spacing:.38em;margin-top:4px}
 .links{display:flex;gap:26px;margin-left:auto;font-size:14px;font-weight:600}
 .links a{opacity:.85;transition:color .2s,opacity .2s}
@@ -38,7 +40,10 @@ p{color:var(--dim)}
 .nav.open .burger i:last-child{top:21px;transform:rotate(-45deg)}
 
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 48px;background:radial-gradient(70% 80% at 85% 40%,rgba(201,163,107,.14),transparent 70%),var(--bg)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 64px;background:var(--bg);overflow:hidden}
+.hv{position:absolute;inset:0;z-index:0}.hv img,.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hv video{opacity:0;transition:opacity 1.2s}.hv video.on{opacity:1}
+.hv:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.88) 0%,rgba(20,18,16,.6) 45%,rgba(20,18,16,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.hero .hg{position:relative;z-index:1;grid-template-columns:minmax(0,640px)}
 .hg{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,70px);align-items:center;width:100%}
 .hero h1{font-size:clamp(42px,6.2vw,86px);margin:16px 0 20px}
 .sub{font-size:clamp(16px,1.4vw,19px);max-width:520px}
