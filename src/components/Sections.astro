@@ -47,7 +47,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section id="standard" class="alt">
   <div class="wrap two">
-    <figure class="pic rv"><img src={u('img/ice.webp')} alt="Красная икра в стеклянной банке на льду" loading="lazy" width="1200" height="857"></figure>
+    <figure class="pic tall rv"><img src={u('img/ice.webp')} alt="Красная икра в стеклянной банке на льду" loading="lazy" width="1200" height="857"></figure>
     <div class="rv">
       <div class="eyebrow">премиальный стандарт</div>
       <h2>Мы контролируем каждый <em>этап</em></h2>
@@ -77,14 +77,22 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 <section id="collection" class="alt">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow rv">продукция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
-    <figure class="wideimg rv"><img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонок и подарочный ящик" loading="lazy" width="1600" height="624"></figure>
+  </div>
+  <figure class="bleed rv">
+    <img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонок и подарочный ящик" loading="lazy" width="2000" height="780">
+  </figure>
+  <div class="wrap">
+    <div class="ftiles">
+      <figure class="ft rv"><img src={u('img/barrels.webp')} alt="Деревянные бочонки «Красное Золото»" loading="lazy" width="1200" height="800"><figcaption><strong>Бочонки</strong><span>традиционный формат</span></figcaption></figure>
+      <figure class="ft rv"><img src={u('img/line.webp')} alt="Банки с икрой на производственной линии" loading="lazy" width="1200" height="800"><figcaption><strong>Фасовка</strong><span>современный комплекс</span></figcaption></figure>
+    </div>
     <div class="tabs" role="tablist">
       {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
     </div>
     {Object.keys(catalog).map((g, i) => (
       <div class="grid cgrid" data-pane={i} hidden={i !== 0}>
         {catalog[g].map((p) => (
-          <a class="card" href="#contact"><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="400"></div><b>{p[1]}</b><span>{p[2]} · {p[3]}</span></a>
+          <a class="card" href="#contact"><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
         ))}
       </div>
     ))}
@@ -116,7 +124,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   </div>
 </section>
 
-<section class="band">
+<section class="band tall">
   <img src={u('img/band.webp')} alt="" loading="lazy" width="2000" height="1125">
   <div class="t rv"><div class="eyebrow">Камчатка · Сахалин</div><h2>Каждая банка — из <em>свежего улова</em></h2></div>
   <div class="credit">Камчатка. Фото: kuhnmi, Wikimedia Commons, CC BY 2.0</div>
@@ -159,21 +167,22 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 </section>
 
 <section id="career">
-  <div class="wrap two">
-    <div class="rv">
-      <div class="eyebrow">карьера</div>
-      <h2>Уверенное движение <em>вверх</em></h2>
-      <p>Мы предлагаем интересную работу в динамично развивающейся компании.</p>
-      <p><a class="btn" href="mailto:info@redgold.ru?subject=Резюме">Направить резюме</a></p>
-      <figure class="pic rv teamph"><img src={u('img/team.webp')} alt="Команда «Красного Золота» на переговорах" loading="lazy" width="1200" height="857"></figure>
-    </div>
-    <ul class="chips big rv">
+  <div class="wrap">
+    <div class="head"><div><div class="eyebrow rv">карьера</div><h2 class="rv">Уверенное движение <em>вверх</em></h2></div><a class="btn rv" href="mailto:info@redgold.ru?subject=Резюме">Направить резюме</a></div>
+    <p class="lead rv">Мы предлагаем интересную работу в динамично развивающейся компании.</p>
+  </div>
+  <figure class="bleed rv">
+    <img src={u('img/team.webp')} alt="Команда «Красного Золота» на переговорах" loading="lazy" width="2000" height="900">
+  </figure>
+  <div class="wrap">
+    <ul class="chips big row rv">
       <li>Официальное трудоустройство по ТК</li><li>Стабильная зарплата и система бонусов</li><li>Бесплатные обучение, тренинги и семинары</li><li>Корпоративные мероприятия</li><li>Вкусные бесплатные комплексные обеды</li>
     </ul>
   </div>
 </section>
 
-<section id="contact" class="alt">
+<section id="contact" class="cta-band">
+  <img class="cta-band__bg" src={u('img/assort-2.webp')} alt="" loading="lazy" width="1600" height="900">
   <div class="wrap two ct">
     <div class="rv">
       <div class="eyebrow">контакты</div>
