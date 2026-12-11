@@ -234,3 +234,6 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
 .gal{padding:clamp(40px,6vw,80px) 0 0}
 .teamph{margin:24px 0 0}.teamph img{border-radius:18px;width:100%;height:auto;display:block}
 @media(max-width:700px){.strip.s3{grid-template-columns:1fr}.strip.s2{grid-template-columns:1fr}.wideimg img{aspect-ratio:4/3}}
+
+.strip.s4{grid-template-columns:repeat(2,1fr);gap:16px}.strip.s4 img{aspect-ratio:16/10;height:auto}
+@media(max-width:700px){.strip.s4{grid-template-columns:1fr}}
