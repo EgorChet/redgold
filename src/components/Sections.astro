@@ -86,13 +86,8 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   <figure class="bleed rv">
     <img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонок и подарочный ящик" loading="lazy" width="2000" height="780">
   </figure>
-  <div class="wrap">
-    <div class="tabs" role="tablist">
-      {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
-    </div>
-    </div>
   {Object.keys(catalog).map((g, i) => (
-    <div class="bpane" data-pane={i} hidden={i !== 0}>
+    <div class="bpane" id={`brand-${i}`} data-pane={i}>
       <div class={`bhero${i === 1 ? ' rt' : ''}`}>
         <picture class="sc-img"><source media="(max-width:760px)" srcset={u(`img/${bh[i].img}-m.webp`)}><img src={u(`img/${bh[i].img}.webp`)} alt={`${g}: продукция`} loading="lazy" width="1920" height="1080"></picture>
         <div class="wrap sc-tx"><div>
@@ -105,7 +100,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
         <div class="wrap">
           <div class="grid cgrid">
             {catalog[g].map((p) => (
-              <a class="card" href="#contact"><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
+              <a class="card" href="#contact" data-pm data-src={u(`img/${p[0]}`)} data-t={p[1]} data-w={p[2]} data-p={p[3]} data-b={g} data-nf={p[0] === 'cat-29.webp' ? '1' : ''}><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
             ))}
           </div>
         </div>
@@ -118,6 +113,26 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     </dl>
   </div>
 </section>
+
+
+<dialog id="pm" class="pm" aria-labelledby="pm-t">
+  <div class="pm-box">
+    <button class="pm-x" type="button" aria-label="Закрыть" data-pm-close>×</button>
+    <div class="pm-im" style={`--cbg:url(${u("img/card-bg.webp")})`}><img id="pm-img" alt="" width="800" height="600"></div>
+    <div class="pm-tx">
+      <div class="eyebrow" id="pm-b"></div>
+      <h3 id="pm-t"></h3>
+      <div class="pm-meta"><i id="pm-w"></i><span id="pm-p"></span></div>
+      <dl class="pm-facts" id="pm-facts">
+        {facts.map((f) => (<div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>))}
+      </dl>
+      <div class="pm-act">
+        <a class="btn" href="#contact" data-pm-close>Запросить прайс-лист</a>
+        <span class="pm-nav"><button type="button" aria-label="Предыдущий товар" data-pm-prev>←</button><button type="button" aria-label="Следующий товар" data-pm-next>→</button></span>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <section id="species">
   <div class="wrap">

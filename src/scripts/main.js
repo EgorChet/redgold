@@ -138,15 +138,6 @@ $('#f').addEventListener('submit', (e) => { e.preventDefault(); e.target.style.d
   document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : v.classList.contains('on') && v.play().catch(() => {})));
 })();
 
-// ---- catalog tabs
-(function () {
-  const tabs = $$('.tab'), panes = $$('[data-pane]');
-  tabs.forEach((t) => t.addEventListener('click', () => {
-    tabs.forEach((x) => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
-    panes.forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; });
-  }));
-})();
-
 // ---- flip cards (steps): tap / Enter toggles, hover flips on desktop
 $$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); }));
 
@@ -180,4 +171,28 @@ $$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.clas
   }
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check());
   setInterval(check, 5 * 60 * 1000);
+})();
+
+// ---- product modal: клик по карточке открывает увеличенное фото и состав
+(function () {
+  const dlg = $('#pm'); if (!dlg) return;
+  let list = [], idx = 0;
+  const show = (i) => {
+    idx = (i + list.length) % list.length; const d = list[idx].dataset;
+    const img = $('#pm-img'); img.src = d.src; img.alt = `${d.t}, ${d.w}`;
+    $('#pm-b').textContent = d.b; $('#pm-t').textContent = d.t; $('#pm-w').textContent = d.w; $('#pm-p').textContent = d.p;
+    $('#pm-facts').hidden = !!d.nf;
+  };
+  $$('[data-pm]').forEach((c) => c.addEventListener('click', (e) => {
+    e.preventDefault();
+    list = $$('[data-pm]', c.closest('.cgrid')); show(list.indexOf(c));
+    dlg.showModal(); document.body.style.overflow = 'hidden';
+  }));
+  const close = () => { if (dlg.open) dlg.close(); };
+  dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  $$('[data-pm-close]', dlg).forEach((b) => b.addEventListener('click', close));
+  $('[data-pm-prev]', dlg).addEventListener('click', () => show(idx - 1));
+  $('[data-pm-next]', dlg).addEventListener('click', () => show(idx + 1));
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
 })();
