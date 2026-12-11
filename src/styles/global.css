@@ -116,7 +116,7 @@ p{color:var(--dim)}
 .credit{position:absolute;z-index:3;right:18px;bottom:12px;font-size:11px;color:rgba(255,255,255,.6)}
 
 /* full-bleed breakout (Victoria/TD rhythm) */
-.bleed{position:relative;width:calc(100% - 2*clamp(18px,4.5vw,40px));max-width:1160px;margin:clamp(28px,4vw,48px) auto;overflow:hidden;background:#000;border-radius:22px;border:1px solid rgba(201,163,107,.18)}
+.bleed{position:relative;width:100%;margin:clamp(28px,4vw,48px) 0;overflow:hidden;background:#000}
 .bleed img{width:100%;height:auto;display:block}
 
 /* path quality tiles — photo is the section */
