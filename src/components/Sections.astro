@@ -46,7 +46,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section id="standard" class="alt">
   <div class="wrap two">
-    <figure class="pic rv"><img src={u('img/plant-3.webp')} alt="Сотрудница на линии наполнения банок икрой" loading="lazy" width="1200" height="857"></figure>
+    <figure class="pic rv"><img src={u('img/ice.webp')} alt="Красная икра в стеклянной банке на льду" loading="lazy" width="1200" height="857"></figure>
     <div class="rv">
       <div class="eyebrow">премиальный стандарт</div>
       <h2>Мы контролируем каждый <em>этап</em></h2>
@@ -77,7 +77,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 <section id="collection" class="alt">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow rv">продукция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
-    <figure class="wideimg rv"><img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонки" loading="lazy" width="1200" height="857"></figure>
+    <figure class="wideimg rv"><img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонок и подарочный ящик" loading="lazy" width="1600" height="624"></figure>
     <div class="tabs" role="tablist">
       {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
     </div>
@@ -118,7 +118,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section class="gal">
   <div class="wrap strip s2">
-    <figure class="rv"><img src={u('img/assort-2.webp')} alt="Коллекция упаковки «Красное Золото» и «Тунгутун»" loading="lazy" width="1200" height="857"><figcaption>Коллекция</figcaption></figure>
+    <figure class="rv"><img src={u('img/assort-2.webp')} alt="Банки и бочонок «Красное Золото» на тёмном фоне" loading="lazy" width="1200" height="857"><figcaption>Подарочные наборы</figcaption></figure>
     <figure class="rv"><img src={u('img/crab.webp')} alt="Красная икра в раковинах рядом с камчатским крабом" loading="lazy" width="1200" height="857"><figcaption>Икра и морепродукты</figcaption></figure>
   </div>
 </section>
@@ -147,6 +147,15 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
         <article class={`nw rv${i === 0 ? ' big' : ''}`}><div class="im"><img src={u(n[0])} alt={n[2]} loading="lazy" width="1280" height="853"></div><div class="tx"><time>{n[1]}</time><h3>{n[2]}</h3><p>{n[3]}</p></div></article>
       ))}
     </div>
+  </div>
+</section>
+
+<section class="evs">
+  <div class="wrap strip s4e">
+    <figure class="rv"><img src={u('img/ev-1.webp')} alt="Награждение на закрытии гольф-сезона FINAL SWING 2024" loading="lazy" width="1000" height="667"></figure>
+    <figure class="rv"><img src={u('img/ev-2.webp')} alt="Гольф-турнир, тренировочное поле" loading="lazy" width="1000" height="667"></figure>
+    <figure class="rv"><img src={u('img/ev-3.webp')} alt="Участники гольф-турнира" loading="lazy" width="1000" height="886"></figure>
+    <figure class="rv"><img src={u('img/ev-4.webp')} alt="Банки «Красное Золото» на гольф-турнире" loading="lazy" width="1000" height="886"></figure>
   </div>
 </section>
 
