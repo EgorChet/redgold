@@ -304,3 +304,18 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
 .update-banner.in{opacity:1;transform:translate(-50%,0)}
 .update-banner div{display:flex;gap:8px}
 .update-banner .btn.sm{padding:10px 18px;font-size:13px}
+
+/* showcase — full-screen brand photo (как на redgold.ru/products) */
+.showcase{position:relative;min-height:100svh;padding:0;background:#000;display:flex;align-items:center;overflow:hidden}
+.sc-img{position:absolute;top:0;bottom:0;right:0;left:18%}
+.sc-img img{width:100%;height:100%;object-fit:contain;object-position:right center}
+.sc-tx{position:relative;z-index:1;width:100%}
+.sc-tx>div{max-width:520px}
+.sc-tx h2{font-size:clamp(40px,6vw,78px);margin:12px 0 22px}
+.sc-tx p{color:var(--dim);font-size:clamp(16px,1.5vw,19px);line-height:1.7;margin-bottom:30px}
+@media(max-width:760px){
+ .showcase{display:block;min-height:0}
+ .sc-img{position:relative;left:auto;aspect-ratio:16/10}
+ .sc-img img{object-position:70% center}
+ .sc-tx{padding-top:8px;padding-bottom:56px}
+}
