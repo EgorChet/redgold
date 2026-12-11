@@ -6,6 +6,11 @@ import { products, species, news, steps } from '../data/site.js';
 import { catalog, facts } from '../data/catalog.js';
 const dir = path.join(process.cwd(), 'public', 'img', 'partners');
 const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.png') && !/^(Logo|ikrarazmer)/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const bh = [
+  { img: 'bh-rg', eyebrow: 'премиум класс', text: '«Красное золото» — икра премиум класса, которая отличается идеальной структурой икринок, отборными зернами и изысканным вкусом. Неповторимые вкусовые качества и аромат создаются благодаря уникальной рецептуре со сбалансированным содержанием соли.' },
+  { img: 'bh-tung', eyebrow: 'более 15 лет', text: '«Тунгутун» — икра, насыщенный вкус которой вот уже более 15 лет создаёт праздничное настроение. Эксклюзивная технология производства и обработки икры лососевых рыб позволяет создавать идеальное сочетание цены и качества.' },
+  { img: 'bh-priv', eyebrow: 'под вашей маркой', text: 'Продукция компаний-партнёров, выпускаемая группой компаний «Красное Золото» под частными марками.' },
+];
 const stepImg = ['sea.webp', 'ice.webp', 'plant-2.webp', 'plant-1.webp', 'barrels.webp', 'assort-2.webp'];
 const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection', 'Продукция'], ['#species', 'Икра'], ['#geo', 'География'], ['#career', 'Карьера'], ['#contact', 'Контакты']];
 ---
@@ -74,18 +79,6 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   </div>
 </section>
 
-<section class="showcase" aria-label="Красное Золото">
-  <picture class="sc-img"><source media="(max-width:760px)" srcset={u('img/showcase-m.webp')}><img src={u('img/showcase.webp')} alt="Икра «Красное Золото»: деревянный бочонок, банки в крафт-бумаге и розетка с икрой" loading="lazy" width="1920" height="1080"></picture>
-  <div class="wrap sc-tx">
-    <div class="rv">
-      <div class="eyebrow">премиум класс</div>
-      <h2>Красное <em>Золото</em></h2>
-      <p>«Красное золото» — икра премиум класса, которая отличается идеальной структурой икринок, отборными зернами и изысканным вкусом. Неповторимые вкусовые качества и аромат создаются благодаря уникальной рецептуре со сбалансированным содержанием соли.</p>
-      <a class="btn" href="#collection">Смотреть продукцию</a>
-    </div>
-  </div>
-</section>
-
 <section id="collection" class="alt">
   <div class="wrap">
     <div class="head"><div><div class="eyebrow rv">продукция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
@@ -97,13 +90,29 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <div class="tabs" role="tablist">
       {Object.keys(catalog).map((g, i) => (<button class={`tab${i === 0 ? ' on' : ''}`} role="tab" data-tab={i} aria-selected={i === 0}>{g} <small>{catalog[g].length}</small></button>))}
     </div>
-    {Object.keys(catalog).map((g, i) => (
-      <div class="grid cgrid" data-pane={i} hidden={i !== 0} style={`--cbg:url(${u("img/card-bg.webp")})`}>
-        {catalog[g].map((p) => (
-          <a class="card" href="#contact"><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
-        ))}
+    </div>
+  {Object.keys(catalog).map((g, i) => (
+    <div class="bpane" data-pane={i} hidden={i !== 0}>
+      <div class={`bhero${i === 1 ? ' rt' : ''}`}>
+        <picture class="sc-img"><source media="(max-width:760px)" srcset={u(`img/${bh[i].img}-m.webp`)}><img src={u(`img/${bh[i].img}.webp`)} alt={`${g}: продукция`} loading="lazy" width="1920" height="1080"></picture>
+        <div class="wrap sc-tx"><div>
+          <div class="eyebrow">{bh[i].eyebrow}</div>
+          <h2>{g}</h2>
+          <p>{bh[i].text}</p>
+        </div></div>
       </div>
-    ))}
+      <div class="bcards" style={`--cbg:url(${u("img/card-bg.webp")})`}>
+        <div class="wrap">
+          <div class="grid cgrid">
+            {catalog[g].map((p) => (
+              <a class="card" href="#contact"><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  ))}
+  <div class="wrap">
     <dl class="pfacts">
       {facts.map((f) => (<div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>))}
     </dl>

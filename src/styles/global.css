@@ -84,19 +84,14 @@ p{color:var(--dim)}
 /* collection — Victoria-style product cards on dark stage */
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(28px,4vw,48px)}
-.card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;color:var(--tx);transition:transform .35s,box-shadow .35s,border-color .35s}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(201,163,107,.25);border-radius:20px;overflow:hidden;color:var(--tx);transition:transform .35s,box-shadow .35s,border-color .35s}
 .card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.45);border-color:rgba(201,163,107,.4)}
-.card .im{position:relative;background:#0a0a0a;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+.card .im{position:relative;background:#fff var(--cbg) center/cover;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
 .card img{width:100%;height:100%;object-fit:contain;padding:8% 6% 4%;transition:transform .5s}
 .card:hover img{transform:scale(1.04)}
 .card .w{position:absolute;top:12px;right:12px;background:var(--gold);color:#1a1612;font:800 12px/1 var(--f);padding:7px 11px;border-radius:99px;letter-spacing:.02em}
-.card b{display:block;margin:14px 16px 0;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.card span{display:block;margin:6px 16px 16px;font-size:13px;color:var(--gold2);font-weight:600;line-height:1.35}
-/* частные марки — светлые карточки */
-.cgrid[data-pane="2"] .card{background:#fff;border-color:rgba(201,163,107,.25)}
-.cgrid[data-pane="2"] .card .im{background:#fff var(--cbg) center/cover}
-.cgrid[data-pane="2"] .card b{color:#1a1612}
-.cgrid[data-pane="2"] .card span{color:#8a6a2f}
+.card b{display:block;color:#1a1612;margin:14px 16px 0;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.card span{display:block;margin:6px 16px 16px;font-size:13px;color:#8a6a2f;font-weight:600;line-height:1.35}
 
 /* species */
 .sp{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:clamp(28px,4vw,48px)}
@@ -310,17 +305,23 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
 .update-banner div{display:flex;gap:8px}
 .update-banner .btn.sm{padding:10px 18px;font-size:13px}
 
-/* showcase — full-screen brand photo (как на redgold.ru/products) */
-.showcase{position:relative;min-height:100svh;padding:0;background:#000;display:flex;align-items:center;overflow:hidden}
+/* brand blocks — чёрный полноэкранный hero + товары на светлом фоне (как redgold.ru/products) */
+.bpane{margin-top:clamp(28px,4vw,48px)}
+.bhero{position:relative;min-height:90svh;display:flex;align-items:center;background:#000;overflow:hidden}
 .sc-img{position:absolute;top:0;bottom:0;right:0;left:18%}
 .sc-img img{width:100%;height:100%;object-fit:contain;object-position:right center}
+.bhero.rt .sc-img{left:0;right:18%}
+.bhero.rt .sc-img img{object-position:left center}
+.bhero.rt .sc-tx{display:flex;justify-content:flex-end}
 .sc-tx{position:relative;z-index:1;width:100%}
-.sc-tx>div{max-width:520px}
-.sc-tx h2{font-size:clamp(40px,6vw,78px);margin:12px 0 22px}
-.sc-tx p{color:var(--dim);font-size:clamp(16px,1.5vw,19px);line-height:1.7;margin-bottom:30px}
+.sc-tx>div{max-width:500px}
+.sc-tx h2{font-size:clamp(40px,6vw,78px);margin:12px 0 22px;color:var(--gold)}
+.sc-tx p{color:var(--dim);font-size:clamp(16px,1.5vw,19px);line-height:1.7}
+.bcards{background:#fff var(--cbg) center/cover;padding:clamp(40px,6vw,80px) 0}
 @media(max-width:760px){
- .showcase{display:block;min-height:0}
- .sc-img{position:relative;left:auto;aspect-ratio:16/10}
- .sc-img img{object-position:70% center}
- .sc-tx{padding-top:8px;padding-bottom:56px}
+ .bhero{display:block;min-height:0}
+ .sc-img,.bhero.rt .sc-img{position:relative;left:auto;right:auto;aspect-ratio:16/10}
+ .sc-img img,.bhero.rt .sc-img img{object-position:center}
+ .sc-tx{padding-top:8px;padding-bottom:44px}
+ .bhero.rt .sc-tx{display:block}
 }
