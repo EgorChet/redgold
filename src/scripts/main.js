@@ -6,12 +6,14 @@ const NORV = q.has('norv');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// ---- loader: a quiet fade, never shorter than ~1.9 s
+// ---- loader: a quiet fade; full length only on the first visit of the session
 (function () {
   const t0 = Date.now();
   const done = () => document.body.classList.add('loaded');
   if (q.has('noloader')) { done(); return; }
-  const go = () => setTimeout(done, Math.max(0, 2300 - (Date.now() - t0)));
+  let seen = false;
+  try { seen = sessionStorage.getItem('splash-seen') === '1'; sessionStorage.setItem('splash-seen', '1'); } catch (e) {}
+  const go = () => setTimeout(done, Math.max(0, (seen ? 0 : 1300) - (Date.now() - t0)));
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
   setTimeout(done, 7000);
 })();

@@ -1,4 +1,7 @@
-:root{--bg:#1f1f1f;--bg2:#292929;--bg3:#333;--gold:#c9a36b;--gold2:#e2c18c;--tx:#fff;--dim:rgba(255,255,255,.74);--line:rgba(201,163,107,.28);--f:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{
+/* алиасы прежних имён на токены дизайн-системы (tokens.css) */
+--bg:var(--c-bg);--bg2:var(--c-bg-alt);--bg3:var(--c-surface);--gold:var(--c-brand);--gold2:var(--c-brand-hover);
+--tx:var(--c-text);--dim:var(--c-text-muted);--line:var(--c-line);--f:var(--font-body)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tx);font:500 16px/1.65 var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -13,7 +16,7 @@ h2{font-size:clamp(32px,5vw,60px);margin-top:10px}
 em{font-style:normal;color:var(--gold)}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 p{color:var(--dim)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 28px;border-radius:99px;background:var(--gold);color:#1a1a1a;font:800 14px var(--f);letter-spacing:.02em;border:1px solid var(--gold);cursor:pointer;transition:transform .3s,background .3s,box-shadow .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 28px;border-radius:99px;background:var(--c-brand-strong);color:var(--c-on-brand);font:800 14px var(--f);letter-spacing:.02em;border:1px solid var(--gold);cursor:pointer;transition:transform .3s,background .3s,box-shadow .3s}
 .btn:hover{transform:translateY(-2px);background:var(--gold2);box-shadow:0 12px 30px rgba(201,163,107,.25)}
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 .btn.ghost:hover{background:rgba(255,255,255,.08);box-shadow:none}
@@ -188,7 +191,7 @@ p{color:var(--dim)}
 
 /* partners */
 .part{background:#f4f1ea;color:#222;padding:clamp(48px,7vw,84px) 0}
-.part .eyebrow{color:#8a6a37}
+.part .eyebrow{color:var(--c-brand-ink)}
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 34px;align-items:center;margin-top:32px}
 .logos div{display:grid;place-items:center;height:52px}
 .logos img{max-height:100%;max-width:100%;width:auto;filter:grayscale(1);opacity:.55;transition:filter .8s,opacity .8s}
@@ -424,3 +427,7 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
 }
 #collection{padding-bottom:0}
 .bpane+.bpane{margin-top:0}
+
+/* ---- design-system conformance (см. docs/DESIGN-SYSTEM.md) ---- */
+.credit{font-size:var(--fs-2xs)}
+.alt .eyebrow{color:var(--gold2)}
