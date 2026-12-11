@@ -246,3 +246,24 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
 .strip.s4e{grid-template-columns:repeat(4,1fr);gap:12px;margin-top:0}
 .strip.s4e img{aspect-ratio:4/3;height:auto;object-fit:cover}
 @media(max-width:700px){.strip.s4e{grid-template-columns:1fr 1fr}}
+
+/* flip steps */
+.flip{all:unset;box-sizing:border-box;display:block;perspective:1200px;cursor:pointer;aspect-ratio:4/3;border-radius:22px;-webkit-tap-highlight-color:transparent}
+.flip:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.flip .fi{position:relative;display:block;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .fi{transform:rotateY(180deg)}}
+.flip .ff,.flip .fb{position:absolute;inset:0;display:block;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(255,255,255,.08)}
+.flip .ff img{width:100%;height:100%;object-fit:cover;display:block}
+.flip .ff:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,12,10,.92) 0%,rgba(14,12,10,.25) 55%,rgba(14,12,10,0) 100%)}
+.flip .fcap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(16px,2.4vw,26px);display:block}
+.flip .fcap b{display:block;font-size:34px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.04em}
+.flip h3{font-size:clamp(20px,2vw,26px);margin:8px 0 2px;color:#fff}
+.flip small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.flip .fhint{position:absolute;z-index:2;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(14,12,10,.6);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:18px}
+.flip .fb{transform:rotateY(180deg);background:linear-gradient(160deg,#2a2218,#17130e);padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;justify-content:center}
+.flip .fb b{font-size:44px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.04em}
+.flip .fb h3{margin:14px 0 2px}.flip .fb small{margin-bottom:12px}
+.flip .fb p{font-size:15px;line-height:1.6;color:#d9d3c8}
+@media(prefers-reduced-motion:reduce){.flip .fi{transition:none}}
+@media(max-width:700px){.flip{aspect-ratio:16/11}}

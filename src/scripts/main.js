@@ -146,3 +146,6 @@ $('#f').addEventListener('submit', (e) => { e.preventDefault(); e.target.style.d
     panes.forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; });
   }));
 })();
+
+// ---- flip cards (steps): tap / Enter toggles, hover flips on desktop
+$$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on); }));
