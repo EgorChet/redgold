@@ -137,3 +137,12 @@ $('#f').addEventListener('submit', (e) => { e.preventDefault(); e.target.style.d
   if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', () => setTimeout(start, 600));
   document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : v.classList.contains('on') && v.play().catch(() => {})));
 })();
+
+// ---- catalog tabs
+(function () {
+  const tabs = $$('.tab'), panes = $$('[data-pane]');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    panes.forEach((p) => { p.hidden = p.dataset.pane !== t.dataset.tab; });
+  }));
+})();
