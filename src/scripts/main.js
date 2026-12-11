@@ -182,6 +182,8 @@ $$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.clas
     const img = $('#pm-img'); img.src = d.src; img.alt = `${d.t}, ${d.w}`;
     $('#pm-b').textContent = d.b; $('#pm-t').textContent = d.t; $('#pm-w').textContent = d.w; $('#pm-p').textContent = d.p;
     $('#pm-facts').hidden = !!d.nf;
+    $('#pm-n').textContent = `${idx + 1} / ${list.length}`;
+    $('.pm-tx', dlg).scrollTop = 0;
   };
   $$('[data-pm]').forEach((c) => c.addEventListener('click', (e) => {
     e.preventDefault();
@@ -194,5 +196,10 @@ $$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.clas
   $$('[data-pm-close]', dlg).forEach((b) => b.addEventListener('click', close));
   $('[data-pm-prev]', dlg).addEventListener('click', () => show(idx - 1));
   $('[data-pm-next]', dlg).addEventListener('click', () => show(idx + 1));
+  // свайп по фото на телефоне
+  let sx = 0, sy = 0;
+  const im = $('.pm-im', dlg);
+  im.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  im.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
   dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
 })();

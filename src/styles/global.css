@@ -346,4 +346,28 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
 .pm-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tx);font-size:18px;cursor:pointer}
 .pm-nav button:hover{border-color:var(--gold);color:var(--gold)}
 .pm-x{position:absolute;top:10px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer}
-@media(max-width:760px){.pm-box{grid-template-columns:1fr;margin:12px auto}.pm-im{min-height:0}}
+.pm-count{font-size:13px;color:var(--dim);font-weight:600;min-width:46px;text-align:center}
+.pm[open] .pm-box{animation:pmIn .28s ease}
+@keyframes pmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bcards .grid{margin-top:0}
+@media(max-width:760px){
+ .pm{height:100dvh}
+ .pm-box{width:100%;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
+ .pm[open] .pm-box{animation:pmUp .3s cubic-bezier(.2,.8,.2,1)}
+ @keyframes pmUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+ .pm-im{flex:none;min-height:0;aspect-ratio:4/3;max-height:42dvh;touch-action:pan-y}
+ .pm-im img{height:100%;max-height:none}
+ .pm-x{top:calc(10px + env(safe-area-inset-top));right:10px;background:rgba(0,0,0,.6)}
+ .pm-tx{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 0;gap:8px}
+ .pm-tx h3{font-size:26px}
+ .pm-facts{gap:8px;margin-top:4px}
+ .pm-facts dd{font-size:13.5px}
+ .pm-act{position:sticky;bottom:0;margin:auto -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bg2);border-top:1px solid var(--line);flex-wrap:nowrap;gap:10px}
+ .pm-act .btn{flex:1;padding:14px 16px;font-size:14px;white-space:nowrap}
+ .pm-nav{gap:6px;align-items:center}
+ .bcards{padding:28px 0 40px}
+ .bcards .grid{gap:10px}
+ .card{border-radius:16px}
+ .card b{font-size:14.5px;margin:10px 12px 0}
+ .card span{font-size:12px;margin:4px 12px 12px}
+}
