@@ -233,8 +233,8 @@ body.loaded #ld{visibility:hidden;transition:visibility 0s 1.2s;pointer-events:n
  .nav .btn.sm{margin-left:auto}
  .burger{display:block;margin-left:0}
  .nav.open,.nav.open.s{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
- .nav.open .links{display:flex;position:fixed;inset:72px 0 0;flex-direction:column;gap:0;background:var(--bg);padding:20px clamp(18px,4.5vw,40px);margin:0}
- .nav.open .links a{padding:18px 0;font-size:22px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.08)}
+ .nav.open .links{display:flex;position:fixed;inset:72px 0 0;flex-direction:column;gap:0;background:var(--bg);padding:12px clamp(18px,4.5vw,40px) calc(20px + env(safe-area-inset-bottom));margin:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .nav.open .links a{padding:14px 0;font-size:22px;font-weight:800;border-bottom:1px solid rgba(255,255,255,.08)}
  .hero{min-height:100svh;align-items:flex-end;padding:104px 0 36px}
  .hv:after{background:linear-gradient(0deg,rgba(20,18,16,.95) 0%,rgba(20,18,16,.75) 38%,rgba(20,18,16,0) 70%)}
  .hero .hg{justify-content:stretch}

@@ -24,8 +24,8 @@ function onScroll() { nav.classList.toggle('s', scrollY > 80); }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 const burger = $('#burger');
-burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
-$$('#links a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); document.body.style.overflow = ''; }));
+burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; document.documentElement.style.overflow = o ? 'hidden' : ''; });
+$$('#links a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); document.body.style.overflow = ''; document.documentElement.style.overflow = ''; }));
 
 // ---- reveal: replays every time a block enters the viewport
 const io = new IntersectionObserver((es) => es.forEach((e) => {
