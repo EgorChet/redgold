@@ -228,7 +228,12 @@ const showForm = (id) => { ['f', 'step', 'ok'].forEach((x) => { document.getElem
     if (el.website.value || go.disabled) return;
     tried = true; $('#e-send').textContent = '';
     const bad = check();
-    if (bad.length) { bad[0].focus(); return; }
+    if (bad.length) {
+      // прокрутка отдельно: у поля, которое уже в фокусе, focus() страницу не двигает
+      bad[0].focus({ preventScroll: true });
+      bad[0].closest('.fl').scrollIntoView({ block: 'center', behavior: CALM ? 'auto' : 'smooth' });
+      return;
+    }
     const v = (n) => el[n].value.trim();
     const data = { org: v('org'), name: v('name'), phone: prettyPhone(v('tel')), email: v('email'), city: v('city'), volume: v('volume'), message: v('message'), items: [...picked] };
     if (ENDPOINT) {
