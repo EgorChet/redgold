@@ -1,6 +1,6 @@
 import { points } from '../data/site.js';
 import { u } from '../lib/url.js';
-import { validPhone, shortMobile, validEmail, prettyPhone, copyText } from '../lib/lead.js';
+import { phoneError, validEmail, prettyPhone, copyText } from '../lib/lead.js';
 
 const q = new URLSearchParams(location.search);
 const NORV = q.has('norv');
@@ -33,7 +33,7 @@ function setMenu(open) {
   nav.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', open);
   burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-  $$('main, footer').forEach((el) => { el.inert = open; }); // фокус остаётся в шапке и меню
+  $$('.skip, main, footer').forEach((el) => { el.inert = open; }); // фокус остаётся в шапке и меню
   lockPage(open);
 }
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
@@ -114,7 +114,7 @@ if (!CALM) $$('.num b').forEach((el) => {
     pick(near(e, 28));
   });
   // мышь: подпись у ближайшей точки, иначе соседняя перехватывает наведение (Анива, Владивосток, Санкт-Петербург)
-  const hover = (i) => { els.forEach((x, k) => x.classList.toggle('hov', k === i)); map.style.cursor = i < 0 ? '' : 'pointer'; };
+  const hover = (i) => { els.forEach((x, k) => x.classList.toggle('hov', k === i)); map.classList.toggle('hv', i >= 0); map.style.cursor = i < 0 ? '' : 'pointer'; };
   map.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hover(near(e, 20)); });
   map.addEventListener('pointerleave', () => hover(-1));
   map.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(-1); });
@@ -211,7 +211,7 @@ const showForm = (id) => { ['f', 'step', 'ok'].forEach((x) => { document.getElem
   f.noValidate = true;
   const rules = {
     name: (v) => (v ? '' : 'Укажите имя'),
-    tel: (v) => (!v ? 'Укажите телефон' : validPhone(v) ? '' : shortMobile(v) ? 'Проверьте номер: не хватает последней цифры' : 'Проверьте номер: нужно не меньше 10 цифр'),
+    tel: (v) => (v ? phoneError(v) : 'Укажите телефон'),
     email: (v) => (!v || validEmail(v) ? '' : 'Проверьте адрес почты'),
     agree: () => (el.agree.checked ? '' : 'Нужно согласие на обработку данных'),
   };
@@ -225,7 +225,7 @@ const showForm = (id) => { ['f', 'step', 'ok'].forEach((x) => { document.getElem
   el.tel.addEventListener('blur', () => { el.tel.value = prettyPhone(el.tel.value); });
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (el.website.value || go.disabled) return;
+    if (el.rg_extra.value || go.disabled) return;
     tried = true; $('#e-send').textContent = '';
     const bad = check();
     if (bad.length) {
