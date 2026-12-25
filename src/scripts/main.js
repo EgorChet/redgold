@@ -1,6 +1,6 @@
 import { points } from '../data/site.js';
 import { u } from '../lib/url.js';
-import { validPhone, validEmail, prettyPhone, copyText } from '../lib/lead.js';
+import { validPhone, shortMobile, validEmail, prettyPhone, copyText } from '../lib/lead.js';
 
 const q = new URLSearchParams(location.search);
 const NORV = q.has('norv');
@@ -211,7 +211,7 @@ const showForm = (id) => { ['f', 'step', 'ok'].forEach((x) => { document.getElem
   f.noValidate = true;
   const rules = {
     name: (v) => (v ? '' : 'Укажите имя'),
-    tel: (v) => (!v ? 'Укажите телефон' : validPhone(v) ? '' : 'Проверьте номер: нужно не меньше 10 цифр'),
+    tel: (v) => (!v ? 'Укажите телефон' : validPhone(v) ? '' : shortMobile(v) ? 'Проверьте номер: не хватает последней цифры' : 'Проверьте номер: нужно не меньше 10 цифр'),
     email: (v) => (!v || validEmail(v) ? '' : 'Проверьте адрес почты'),
     agree: () => (el.agree.checked ? '' : 'Нужно согласие на обработку данных'),
   };
