@@ -24,7 +24,9 @@ input:not([type='checkbox']):not([type='radio']), select, textarea {
 @media (pointer: coarse) {
   :where(.btn, button, [role='button'], summary) { min-height: var(--tap); }
   /* контактные ссылки (телефон/e-mail) в основном контенте */
-  main a[href^='tel:']:not(.btn), main a[href^='mailto:']:not(.btn) { display: inline-block; padding-block: 0.5rem; }
+  /* display через :where, чтобы не ломать inline-flex у ссылок с иконкой */
+  :where(main a[href^='tel:']:not(.btn), main a[href^='mailto:']:not(.btn)) { display: inline-block; }
+  main a[href^='tel:']:not(.btn), main a[href^='mailto:']:not(.btn) { padding-block: 0.5rem; }
   :where(input[type='checkbox'], input[type='radio']) { width: 22px; height: 22px; }
   /* увеличиваем область нажатия чекбокса за счёт подписи */
   :where(label:has(> input[type='checkbox']), label:has(> input[type='radio'])) { min-height: var(--tap); }
