@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>av1</title><body style="background:#fff">
+<iframe id="a" width="390" height="700" src="../v10/index.html"></iframe>
+<iframe id="b" width="900" height="600" src="../v10/index.html"></iframe>
+<pre id="o"></pre>
+<script>
+const o = document.getElementById('o'), v = document.createElement('video'), out = [];
+out.push('canPlay av01.0.05M.10: "' + v.canPlayType('video/webm; codecs="av01.0.05M.10"') + '"');
+out.push('canPlay avc1.640028: "' + v.canPlayType('video/mp4; codecs="avc1.640028"') + '"');
+setTimeout(() => {
+  for (const id of ['a', 'b']) {
+    const w = document.getElementById(id).contentWindow, h = w.document.getElementById('hvid');
+    out.push(id + ' src=' + (h.currentSrc || h.src).split('/').pop() + ' t=' + h.currentTime.toFixed(1) + ' size=' + h.videoWidth + 'x' + h.videoHeight + ' paused=' + h.paused + ' err=' + (h.error && h.error.code));
+    for (const e of w.performance.getEntriesByType('resource')) if (e.name.includes('/video/')) out.push('  ' + e.name.split('/').pop() + ' ' + e.encodedBodySize);
+  }
+  o.textContent = out.join('\n') + '\nREADY';
+}, 9000);
+</script>
