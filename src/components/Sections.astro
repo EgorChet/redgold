@@ -5,14 +5,14 @@ import { u } from '../lib/url.js';
 import { species, news, steps, points } from '../data/site.js';
 import { catalog, facts } from '../data/catalog.js';
 const dir = path.join(process.cwd(), 'public', 'img', 'partners');
-const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.png') && !/^(Logo|ikrarazmer)/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 const bh = [
   { img: 'bh-rg', eyebrow: 'премиум класс', text: '«Красное золото» — икра премиум класса, которая отличается идеальной структурой икринок, отборными зернами и изысканным вкусом. Неповторимые вкусовые качества и аромат создаются благодаря уникальной рецептуре со сбалансированным содержанием соли.' },
   { img: 'bh-tung', eyebrow: 'более 15 лет', text: '«Тунгутун» — икра, насыщенный вкус которой вот уже более 15 лет создаёт праздничное настроение. Эксклюзивная технология производства и обработки икры лососевых рыб позволяет создавать идеальное сочетание цены и качества.' },
   { img: 'bh-priv', eyebrow: 'под вашей маркой', text: 'Продукция компаний-партнёров, выпускаемая группой компаний «Красное Золото» под частными марками.' },
 ];
 // подписи к логотипам сетей: что изображено на файле
-const logoAlt = { 'khl1-min': 'КХЛ', log1: 'О’КЕЙ', log2: 'Перекрёсток', log3: 'Лента', log4: 'Азбука вкуса', log5: 'Магнит', log6: 'Лента', log8: 'Атак', log9: 'Авоська', log10: 'Дикси', log11: 'METRO', log12: 'Мираторг', log13: 'Selgros', log14: 'Мясновъ', log15: 'ВкусВилл', log16: 'Бристоль', log17: 'Красное&Белое', log18: 'Пятёрочка', log19: 'Глобус', log20: 'Ozon' };
+const logoAlt = { 'khl1-min': 'КХЛ', log1: 'О’КЕЙ', log2: 'Перекрёсток', log3: 'Лента', log4: 'Азбука вкуса', log5: 'Магнит', log8: 'Атак', log9: 'Авоська', log10: 'Дикси', log11: 'METRO', log12: 'Мираторг', log13: 'Selgros', log14: 'Мясновъ', log15: 'ВкусВилл', log16: 'Бристоль', log17: 'Красное&Белое', log18: 'Пятёрочка', log19: 'Глобус', log20: 'Ozon' };
 const brands = Object.keys(catalog);
 const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'позиция' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'позиции' : 'позиций');
 const online = !!import.meta.env.PUBLIC_FORM_ENDPOINT;
@@ -31,17 +31,17 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="hero">
   <div class="hv" aria-hidden="true">
     <picture><source media="(max-width:759px)" srcset={u('img/hero-poster-m.webp')} width="406" height="720"><img class="hp" src={u('img/hero-poster.webp')} alt="" width="1280" height="720" fetchpriority="high"></picture>
-    <video id="hvid" muted loop playsinline preload="none" data-src={u('video/hero.mp4')} data-src-m={u('video/hero-m.mp4')}></video>
+    <video id="hvid" muted loop playsinline preload="none" data-src={u('video/hero')} data-src-m={u('video/hero-m')}></video>
   </div>
   <div class="wrap hg">
     <div class="ht">
       <div class="eyebrow">группа компаний · с 1997 года</div>
-      <h1>История изысканного вкуса длиною в <em>четверть века</em></h1>
-      <p class="sub">Свежая красная икра из рыбы, выловленной у берегов Камчатки и Сахалина. Без заморозки и пастеризации, с контролем качества на каждом этапе.</p>
+      <h1>История изысканного вкуса длиною в&nbsp;<em>четверть века</em></h1>
+      <p class="sub">Свежая красная икра из рыбы, выловленной у берегов Камчатки и Сахалина. Без заморозки и пастеризации, с&nbsp;контролем качества на&nbsp;каждом этапе.</p>
       <div class="cta"><a class="btn" href="#request">Получить прайс-лист</a><a class="btn ghost" href="#collection">Смотреть продукцию</a></div>
     </div>
   </div>
@@ -199,7 +199,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section class="part">
   <div class="wrap"><div class="eyebrow rv">нам доверяют</div>
-    <div class="logos" id="logos">{logos.map((f) => (<div class={/^log(6|11)\./.test(f) ? "lt" : ""}><img src={u(`img/partners/${f}`)} alt={logoAlt[f.replace(".png", "")] || ""} loading="lazy" width="220" height="110"></div>))}</div>
+    <div class="logos" id="logos">{logos.map((f) => (<div class={/^log11\./.test(f) ? "lt" : ""}><img src={u(`img/partners/${f}`)} alt={logoAlt[f.replace(".webp", "")] || ""} loading="lazy" width="220" height="110"></div>))}</div>
   </div>
 </section>
 
@@ -210,7 +210,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <a class="btn rv mob-only" href="mailto:info@redgold.ru?subject=%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5">Направить резюме</a>
   </div>
   <figure class="bleed rv">
-    <img src={u('img/team.webp')} alt="Команда «Красного Золота» на переговорах" loading="lazy" width="2000" height="900">
+    <img src={u('img/team.webp')} alt="Команда «Красного Золота» на переговорах" loading="lazy" width="1200" height="857">
   </figure>
   <div class="wrap">
     <ul class="chips big row rv">
@@ -220,7 +220,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 </section>
 
 <section id="contact" class="cta-band">
-  <img class="cta-band__bg" src={u('img/assort-2.webp')} alt="" loading="lazy" width="1600" height="900">
+  <img class="cta-band__bg" src={u('img/assort-2.webp')} alt="" loading="lazy" width="1000" height="714">
   <div class="wrap two ct">
     <div class="rv">
       <div class="eyebrow">контакты</div>
@@ -232,13 +232,14 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     </div>
     <div id="request">
      <div class="rv">
-      <!-- без JS форма открывает почтовую программу штатным способом браузера -->
-      <form id="f" action="mailto:info@redgold.ru" method="post" enctype="text/plain">
+      <noscript><div class="sent"><h3>Запрос прайс-листа</h3><p>Напишите на <a href="mailto:info@redgold.ru">info@redgold.ru</a> или позвоните: <a href="tel:+74951282424">+7 (495) 128-24-24</a>. Мы работаем только с юридическими лицами и ИП.</p></div></noscript>
+      <form id="f" onsubmit="return false">
         <h3>Запрос прайс-листа</h3>
         <p class="hint">Мы работаем только с юридическими лицами и ИП.</p>
         <div class="fi-box" id="fi" tabindex="-1" hidden>
           <b>Товары в запросе: <span id="fi-n"></span></b>
           <ul id="fi-l"></ul>
+          <button class="lnk" type="button" id="fi-more">Добавить ещё товар</button>
         </div>
         <div class="fl"><label for="f-org">Форма организации</label><select id="f-org" name="org"><option>Юр. лицо</option><option>ИП</option></select></div>
         <div class="fl"><label for="f-name">Имя <i aria-hidden="true">*</i></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="fe" id="e-name"></p></div>
@@ -258,7 +259,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       <div class="sent" id="ok" tabindex="-1" hidden>Спасибо за заявку. Мы свяжемся с Вами в ближайшее время.</div>
       <div class="sent" id="step" tabindex="-1" aria-labelledby="step-t" role="group" hidden>
         <h3 id="step-t">Остался один шаг: отправьте подготовленное письмо</h3>
-        <p>Нажмите «Отправить» в почтовой программе. Если она не открылась, скопируйте текст и отправьте его на <a href="mailto:info@redgold.ru">info@redgold.ru</a> или позвоните нам.</p>
+        <p>Нажмите «Отправить» в почтовой программе. Если она не открылась или текст в письме обрезан, скопируйте его отсюда и отправьте на <a href="mailto:info@redgold.ru">info@redgold.ru</a> или позвоните нам.</p>
         <div class="sent-act"><a class="btn" id="step-open" href="mailto:info@redgold.ru">Открыть письмо</a><button class="btn ghost" type="button" id="step-copy">Скопировать текст</button><a class="btn ghost" href="tel:+74951282424">+7 (495) 128-24-24</a></div>
         <p class="hint" id="step-st" role="status"></p>
         <pre id="step-txt" tabindex="0" aria-label="Текст письма"></pre>
