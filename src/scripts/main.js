@@ -114,7 +114,7 @@ if (!CALM) $$('.num b').forEach((el) => {
     pick(near(e, 28));
   });
   // мышь: подпись у ближайшей точки, иначе соседняя перехватывает наведение (Анива, Владивосток, Санкт-Петербург)
-  const hover = (i) => { els.forEach((x, k) => x.classList.toggle('hov', k === i)); map.classList.toggle('hv', i >= 0); map.style.cursor = i < 0 ? '' : 'pointer'; };
+  const hover = (i) => { els.forEach((x, k) => x.classList.toggle('hov', k === i)); map.classList.toggle('map-hov', i >= 0); map.style.cursor = i < 0 ? '' : 'pointer'; };
   map.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hover(near(e, 20)); });
   map.addEventListener('pointerleave', () => hover(-1));
   map.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(-1); });
