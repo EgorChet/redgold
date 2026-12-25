@@ -102,14 +102,21 @@ if (!CALM) $$('.num b').forEach((el) => {
     els.forEach((x, k) => { const a = on && k === i; x.classList.toggle('act', a); x.setAttribute('aria-pressed', a); cities[k]?.setAttribute('aria-pressed', a); });
   };
   cities.forEach((c, i) => c.addEventListener('click', () => { pick(i); map.scrollIntoView({ block: 'nearest', behavior: CALM ? 'auto' : 'smooth' }); }));
+  const near = (e, max) => {
+    const r = map.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = -1, min = max;
+    points.forEach((p, i) => { const k = Math.hypot(p[1] / 100 * r.width - x, p[2] / 100 * r.height - y); if (k < min) { min = k; best = i; } });
+    return best;
+  };
   // точки Дальнего Востока стоят вплотную: касание выбирает ближайшую к пальцу
   map.addEventListener('click', (e) => {
     if (!e.detail) { pick(els.indexOf(e.target.closest('.pt'))); return; } // клавиатура
-    const r = map.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    let best = -1, min = 28;
-    points.forEach((p, i) => { const k = Math.hypot(p[1] / 100 * r.width - x, p[2] / 100 * r.height - y); if (k < min) { min = k; best = i; } });
-    pick(best);
+    pick(near(e, 28));
   });
+  // мышь: подпись у ближайшей точки, иначе соседняя перехватывает наведение (Анива, Владивосток, Санкт-Петербург)
+  const hover = (i) => { els.forEach((x, k) => x.classList.toggle('hov', k === i)); map.style.cursor = i < 0 ? '' : 'pointer'; };
+  map.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hover(near(e, 20)); });
+  map.addEventListener('pointerleave', () => hover(-1));
   map.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(-1); });
   if (CALM) { els.forEach((e) => e.classList.add('on')); return; }
   const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -174,6 +181,7 @@ $$('.rail-h').forEach((h) => {
 
 // ---- товары, которые посетитель добавил в запрос (живут только в памяти вкладки)
 const picked = [];
+let lastCard = null; // карточка, с которой ушли в форму
 function drawPicked() {
   const box = $('#fi');
   box.hidden = !picked.length;
@@ -185,6 +193,13 @@ function drawPicked() {
     li.append(s, b); return li;
   }));
 }
+
+// «Добавить ещё товар»: назад к той же карточке каталога
+$('#fi-more').addEventListener('click', () => {
+  const c = lastCard || $('[data-pm]');
+  c.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+  c.focus({ preventScroll: true });
+});
 
 // ---- form: с сервером (PUBLIC_FORM_ENDPOINT) отправляет сама, без него готовит письмо
 const MAIL = 'info@redgold.ru';
@@ -257,7 +272,11 @@ const showForm = (id) => { ['f', 'step', 'ok'].forEach((x) => { document.getElem
   const c = navigator.connection || {};
   if (CALM || c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
   const start = () => {
-    v.src = innerWidth < 760 ? v.dataset.srcM : v.dataset.src;
+    // AV1 заметно легче H.264 при том же виде; где браузер его не умеет, остаётся mp4
+    const base = innerWidth < 760 ? v.dataset.srcM : v.dataset.src;
+    const av1 = v.canPlayType('video/webm; codecs="av01.0.05M.10"') === 'probably';
+    v.addEventListener('error', () => { if (v.src.endsWith('.webm')) { v.src = base + '.mp4'; v.play().catch(() => {}); } });
+    v.src = base + (av1 ? '.webm' : '.mp4');
     v.addEventListener('playing', () => v.classList.add('on'), { once: true });
     v.play().catch(() => {});
   };
@@ -330,6 +349,7 @@ $$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.clas
   $('#pm-ask').addEventListener('click', (e) => {
     e.preventDefault();
     const t = label(list[idx].dataset);
+    lastCard = list[idx];
     if (!picked.includes(t)) picked.push(t);
     drawPicked(); showForm('f'); close();
     requestAnimationFrame(() => { $('#request').scrollIntoView({ block: 'start', behavior: 'instant' }); $('#fi').focus({ preventScroll: true }); });

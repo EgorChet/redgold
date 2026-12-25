@@ -1,7 +1,7 @@
 // sitemap, robots, llms.txt, CNAME и метатеги верификации
 import { writeFileSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-const SITE = (process.env.SITE_URL || 'https://redgold.ru').replace(/\/$/, '')
+const SITE = new URL(process.env.SITE_URL || 'https://redgold.ru').href.replace(/\/$/, '')
 const dist = 'dist'
 const PROD = new URL(SITE).hostname.replace(/^www\./, '') === 'redgold.ru'
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url></urlset>\n`)
