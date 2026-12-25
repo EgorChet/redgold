@@ -1,5 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Sections from '../components/Sections.astro';
+import { u } from '../lib/url.js';
 ---
-<Base><Sections /></Base>
+<Base>
+<div id="ld" aria-hidden="true"><i class="p t"></i><i class="p b"></i><div class="mid"><img src={u('img/logo-s.webp')} alt="" width="200" height="200"><span class="ln"></span></div></div>
+<Sections />
+<script>import '../scripts/main.js';</script>
+</Base>

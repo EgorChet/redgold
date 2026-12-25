@@ -7,6 +7,8 @@ process.env.APP_BUILD_ID ||= process.env.GITHUB_SHA?.slice(0, 12) || String(Date
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
   output: 'static',
+  // стили встроены в HTML: первый экран не ждёт отдельного файла
+  build: { inlineStylesheets: 'always' },
   integrations: [{ name: 'build-version', hooks: { 'astro:build:done': ({ dir }) => writeFileSync(new URL('version.json', dir), JSON.stringify({ build: process.env.APP_BUILD_ID }) + '\n') } }],
   trailingSlash: 'ignore',
   vite: { define: { __APP_BUILD_ID__: JSON.stringify(process.env.APP_BUILD_ID) } },

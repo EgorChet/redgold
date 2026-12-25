@@ -28,6 +28,7 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: ${{ vars.CUSTOM_DOMAIN && '/' || format('/{0}', github.event.repository.name) }}
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
           SITE_URL: ${{ vars.CUSTOM_DOMAIN && format('https://{0}', vars.CUSTOM_DOMAIN) || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           CNAME: ${{ vars.CUSTOM_DOMAIN }}
           YANDEX_VERIFICATION: ${{ vars.YANDEX_VERIFICATION }}

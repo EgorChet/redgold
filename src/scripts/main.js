@@ -1,21 +1,25 @@
 import { points } from '../data/site.js';
 import { u } from '../lib/url.js';
+import { validPhone, validEmail, prettyPhone, copyText } from '../lib/lead.js';
 
 const q = new URLSearchParams(location.search);
 const NORV = q.has('norv');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lockPage = (on) => { document.body.style.overflow = document.documentElement.style.overflow = on ? 'hidden' : ''; };
 
-// ---- loader: a quiet fade; full length only on the first visit of the session
+// ---- loader: a quiet fade; full length only on the first visit of the session.
+// Ждём только обложку первого экрана, а не все картинки страницы.
 (function () {
-  const t0 = Date.now();
   const done = () => document.body.classList.add('loaded');
-  if (q.has('noloader')) { done(); return; }
   let seen = false;
   try { seen = sessionStorage.getItem('splash-seen') === '1'; sessionStorage.setItem('splash-seen', '1'); } catch (e) {}
-  const go = () => setTimeout(done, Math.max(0, (seen ? 0 : 1300) - (Date.now() - t0)));
-  if (document.readyState === 'complete') go(); else addEventListener('load', go);
-  setTimeout(done, 7000);
+  if (q.has('noloader') || CALM) { done(); return; }
+  const go = () => setTimeout(done, seen ? 0 : Math.max(0, 1300 - performance.now()));
+  const hp = $('.hp');
+  if (hp.complete) go(); else { hp.addEventListener('load', go, { once: true }); hp.addEventListener('error', go, { once: true }); }
+  setTimeout(done, 3500);
 })();
 
 // ---- header
@@ -24,8 +28,30 @@ function onScroll() { nav.classList.toggle('s', scrollY > 80); }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 const burger = $('#burger');
-burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; document.documentElement.style.overflow = o ? 'hidden' : ''; });
-$$('#links a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); document.body.style.overflow = ''; document.documentElement.style.overflow = ''; }));
+function setMenu(open) {
+  if (nav.classList.contains('open') === open) return;
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  $$('main, footer').forEach((el) => { el.inert = open; }); // фокус остаётся в шапке и меню
+  lockPage(open);
+}
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+// любая ссылка шапки (меню, логотип, «Прайс-лист») закрывает меню и отпускает прокрутку
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger.focus(); } });
+matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+// ---- текущий раздел в меню
+(function () {
+  const links = new Map($$('#links > a').map((a) => [a.hash.slice(1), a]));
+  const seen = new Set();
+  const spy = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
+    links.forEach((a, id) => (seen.has(id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }, { rootMargin: '-45% 0px -54.9% 0px' });
+  links.forEach((a, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+})();
 
 // ---- reveal: replays every time a block enters the viewport
 const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -36,7 +62,7 @@ $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.12 + 's'; 
 if (NORV) $$('.rv').forEach((e) => { e.style.transition = 'none'; e.classList.add('in'); });
 
 // ---- counters: count up on every entry, reset on exit
-$$('.num b').forEach((el) => {
+if (!CALM) $$('.num b').forEach((el) => {
   const to = +el.dataset.to, from = +(el.dataset.from || 0), suf = el.dataset.suf || '';
   let raf = 0, tok = 0;
   el.textContent = from;
@@ -64,12 +90,28 @@ $$('.num b').forEach((el) => {
   svg.setAttribute('class', 'routes'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
   map.appendChild(svg);
   const els = points.map((p, i) => {
-    const d = document.createElement('div');
-    d.className = 'pt' + (i === 0 ? ' hub' : ''); d.style.left = p[1] + '%'; d.style.top = p[2] + '%';
+    const d = document.createElement('button');
+    d.type = 'button'; d.setAttribute('aria-label', p[0]); d.setAttribute('aria-pressed', 'false');
+    d.className = 'pt' + (i === 0 ? ' hub' : '') + (p[1] > 70 ? ' end' : ''); d.style.left = p[1] + '%'; d.style.top = p[2] + '%';
     d.style.setProperty('--d', (i * 0.13) + 's'); d.innerHTML = `<b>${p[0]}</b>`;
-    d.addEventListener('click', () => { const on = !d.classList.contains('act'); els.forEach((x) => x.classList.remove('act')); d.classList.toggle('act', on); });
     map.appendChild(d); return d;
   });
+  const cities = $$('[data-city]');
+  const pick = (i) => {
+    const on = i >= 0 && !els[i].classList.contains('act');
+    els.forEach((x, k) => { const a = on && k === i; x.classList.toggle('act', a); x.setAttribute('aria-pressed', a); cities[k]?.setAttribute('aria-pressed', a); });
+  };
+  cities.forEach((c, i) => c.addEventListener('click', () => { pick(i); map.scrollIntoView({ block: 'nearest', behavior: CALM ? 'auto' : 'smooth' }); }));
+  // точки Дальнего Востока стоят вплотную: касание выбирает ближайшую к пальцу
+  map.addEventListener('click', (e) => {
+    if (!e.detail) { pick(els.indexOf(e.target.closest('.pt'))); return; } // клавиатура
+    const r = map.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = -1, min = 28;
+    points.forEach((p, i) => { const k = Math.hypot(p[1] / 100 * r.width - x, p[2] / 100 * r.height - y); if (k < min) { min = k; best = i; } });
+    pick(best);
+  });
+  map.addEventListener('keydown', (e) => { if (e.key === 'Escape') pick(-1); });
+  if (CALM) { els.forEach((e) => e.classList.add('on')); return; }
   const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function reset() { run++; els.forEach((e) => e.classList.remove('on')); while (svg.firstChild) svg.removeChild(svg.firstChild); $$('.fly', map).forEach((d) => d.remove()); }
   function fly(i, delay, id) {
@@ -121,24 +163,110 @@ $$('.num b').forEach((el) => {
   }), { threshold: [0, 0.4] }).observe(L);
 })();
 
-// ---- form
-$('#f').addEventListener('submit', (e) => { e.preventDefault(); e.target.style.display = 'none'; $('#ok').style.display = 'block'; });
+// ---- rails: стрелки у лент этапов и каталога (телефон), работают вместе со свайпом
+$$('.rail-h').forEach((h) => {
+  const rail = h.nextElementSibling, btns = $$('[data-rail]', h);
+  const sync = () => { btns[0].disabled = rail.scrollLeft < 8; btns[1].disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8; };
+  btns.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.rail * rail.clientWidth * 0.85, behavior: CALM ? 'auto' : 'smooth' })));
+  rail.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(rail);
+});
 
+// ---- товары, которые посетитель добавил в запрос (живут только в памяти вкладки)
+const picked = [];
+function drawPicked() {
+  const box = $('#fi');
+  box.hidden = !picked.length;
+  $('#fi-n').textContent = picked.length;
+  $('#fi-l').replaceChildren(...picked.map((t, i) => {
+    const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button');
+    s.textContent = t; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', `Убрать из запроса: ${t}`);
+    b.addEventListener('click', () => { picked.splice(i, 1); drawPicked(); (picked.length ? box : $('#f-name')).focus({ preventScroll: true }); });
+    li.append(s, b); return li;
+  }));
+}
 
+// ---- form: с сервером (PUBLIC_FORM_ENDPOINT) отправляет сама, без него готовит письмо
+const MAIL = 'info@redgold.ru';
+const ENDPOINT = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const showForm = (id) => { ['f', 'step', 'ok'].forEach((x) => { document.getElementById(x).hidden = x !== id; }); };
+(function () {
+  const f = $('#f'), go = $('#f-go'), el = f.elements;
+  let tried = false, body = '';
+  f.noValidate = true;
+  const rules = {
+    name: (v) => (v ? '' : 'Укажите имя'),
+    tel: (v) => (!v ? 'Укажите телефон' : validPhone(v) ? '' : 'Проверьте номер: нужно не меньше 10 цифр'),
+    email: (v) => (!v || validEmail(v) ? '' : 'Проверьте адрес почты'),
+    agree: () => (el.agree.checked ? '' : 'Нужно согласие на обработку данных'),
+  };
+  const check = () => Object.entries(rules).filter(([n, rule]) => {
+    const msg = rule(el[n].value.trim());
+    $(`#e-${n}`).textContent = msg;
+    if (msg) el[n].setAttribute('aria-invalid', 'true'); else el[n].removeAttribute('aria-invalid');
+    return msg;
+  }).map(([n]) => el[n]);
+  f.addEventListener('input', () => { if (tried) check(); });
+  el.tel.addEventListener('blur', () => { el.tel.value = prettyPhone(el.tel.value); });
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (el.website.value || go.disabled) return;
+    tried = true; $('#e-send').textContent = '';
+    const bad = check();
+    if (bad.length) { bad[0].focus(); return; }
+    const v = (n) => el[n].value.trim();
+    const data = { org: v('org'), name: v('name'), phone: prettyPhone(v('tel')), email: v('email'), city: v('city'), volume: v('volume'), message: v('message'), items: [...picked] };
+    if (ENDPOINT) {
+      const label = go.textContent;
+      go.disabled = true; go.textContent = 'Отправляем…';
+      try {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, page: location.href }) });
+        if (!r.ok) throw new Error(String(r.status));
+        f.reset(); picked.length = 0; drawPicked(); tried = false;
+        showForm('ok'); $('#ok').focus();
+      } catch (err) {
+        $('#e-send').textContent = 'Не получилось отправить. Попробуйте ещё раз или позвоните: +7 (495) 128-24-24.';
+      } finally { go.disabled = false; go.textContent = label; }
+      return;
+    }
+    const row = (k, x) => (x ? `${k}: ${x}` : null);
+    body = [
+      'Запрос прайс-листа с сайта', '',
+      row('Форма организации', data.org), row('Имя', data.name), row('Телефон', data.phone), row('Email', data.email),
+      row('Город или регион', data.city), row('Планируемый объём закупки', data.volume), row('Дополнительная информация', data.message),
+      data.items.length && `\nТовары:\n${data.items.map((t, i) => `${i + 1}. ${t}`).join('\n')}`,
+    ].filter((x) => x === '' || x).join('\n');
+    const href = `mailto:${MAIL}?subject=${encodeURIComponent('Запрос прайс-листа')}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+    $('#step-open').href = href; $('#step-txt').textContent = body; $('#step-st').textContent = '';
+    showForm('step'); $('#step').focus({ preventScroll: true });
+    $('#request').scrollIntoView({ block: 'start', behavior: CALM ? 'auto' : 'smooth' });
+    location.href = href;
+  });
+  $('#step-copy').addEventListener('click', async () => {
+    if (await copyText(body)) { $('#step-st').textContent = 'Текст скопирован.'; return; }
+    getSelection().selectAllChildren($('#step-txt'));
+    $('#step-st').textContent = 'Не удалось скопировать автоматически: текст ниже выделен, скопируйте его вручную.';
+  });
+  $('#step-back').addEventListener('click', () => { showForm('f'); el.name.focus(); });
+})();
 
 // ---- hero video: starts after load, never on reduced motion / data saver / slow links
 (function () {
   const v = document.getElementById('hvid');
   if (!v) return;
   const c = navigator.connection || {};
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
+  if (CALM || c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
   const start = () => {
     v.src = innerWidth < 760 ? v.dataset.srcM : v.dataset.src;
     v.addEventListener('playing', () => v.classList.add('on'), { once: true });
     v.play().catch(() => {});
   };
   if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', () => setTimeout(start, 600));
-  document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : v.classList.contains('on') && v.play().catch(() => {})));
+  // не крутим ролик, когда вкладка скрыта или первый экран прокручен
+  let onScreen = true;
+  const sync = () => { if (!v.classList.contains('on')) return; if (document.hidden || !onScreen) v.pause(); else v.play().catch(() => {}); };
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(v);
 })();
 
 // ---- flip cards (steps): tap / Enter toggles, hover flips on desktop
@@ -180,22 +308,32 @@ $$('.flip').forEach((b) => b.addEventListener('click', () => { const on = b.clas
 (function () {
   const dlg = $('#pm'); if (!dlg) return;
   let list = [], idx = 0;
+  const label = (d) => `${d.t === d.b || d.t.startsWith(d.b) ? '' : d.b + ': '}${d.t}, ${d.w}, ${d.p}`;
   const show = (i) => {
     idx = (i + list.length) % list.length; const d = list[idx].dataset;
-    const img = $('#pm-img'); img.src = d.src; img.alt = `${d.t}, ${d.w}`;
+    const img = $('#pm-img'); img.removeAttribute('src'); img.src = d.src; img.alt = `${d.t}, ${d.w}`;
     $('#pm-b').textContent = d.b; $('#pm-t').textContent = d.t; $('#pm-w').textContent = d.w; $('#pm-p').textContent = d.p;
     $('#pm-facts').hidden = !!d.nf;
     $('#pm-n').textContent = `${idx + 1} / ${list.length}`;
     $('.pm-tx', dlg).scrollTop = 0;
+    $('#pm-ask').textContent = picked.includes(label(d)) ? 'Товар в запросе' : 'Узнать о товаре';
   };
   $$('[data-pm]').forEach((c) => c.addEventListener('click', (e) => {
     e.preventDefault();
     list = $$('[data-pm]', c.closest('.cgrid')); show(list.indexOf(c));
-    dlg.showModal(); document.body.style.overflow = 'hidden';
+    dlg.showModal(); lockPage(true);
   }));
   const close = () => { if (dlg.open) dlg.close(); };
-  dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+  dlg.addEventListener('close', () => lockPage(false));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  // «Узнать о товаре»: товар попадает в форму, форма открывается на экране
+  $('#pm-ask').addEventListener('click', (e) => {
+    e.preventDefault();
+    const t = label(list[idx].dataset);
+    if (!picked.includes(t)) picked.push(t);
+    drawPicked(); showForm('f'); close();
+    requestAnimationFrame(() => { $('#request').scrollIntoView({ block: 'start', behavior: 'instant' }); $('#fi').focus({ preventScroll: true }); });
+  });
   $$('[data-pm-close]', dlg).forEach((b) => b.addEventListener('click', close));
   $('[data-pm-prev]', dlg).addEventListener('click', () => show(idx - 1));
   $('[data-pm-next]', dlg).addEventListener('click', () => show(idx + 1));

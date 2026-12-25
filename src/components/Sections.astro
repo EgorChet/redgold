@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { u } from '../lib/url.js';
-import { products, species, news, steps, points } from '../data/site.js';
+import { species, news, steps, points } from '../data/site.js';
 import { catalog, facts } from '../data/catalog.js';
 const dir = path.join(process.cwd(), 'public', 'img', 'partners');
 const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.png') && !/^(Logo|ikrarazmer)/i.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
@@ -11,18 +11,23 @@ const bh = [
   { img: 'bh-tung', eyebrow: 'более 15 лет', text: '«Тунгутун» — икра, насыщенный вкус которой вот уже более 15 лет создаёт праздничное настроение. Эксклюзивная технология производства и обработки икры лососевых рыб позволяет создавать идеальное сочетание цены и качества.' },
   { img: 'bh-priv', eyebrow: 'под вашей маркой', text: 'Продукция компаний-партнёров, выпускаемая группой компаний «Красное Золото» под частными марками.' },
 ];
+// подписи к логотипам сетей: что изображено на файле
+const logoAlt = { 'khl1-min': 'КХЛ', log1: 'О’КЕЙ', log2: 'Перекрёсток', log3: 'Лента', log4: 'Азбука вкуса', log5: 'Магнит', log6: 'Лента', log8: 'Атак', log9: 'Авоська', log10: 'Дикси', log11: 'METRO', log12: 'Мираторг', log13: 'Selgros', log14: 'Мясновъ', log15: 'ВкусВилл', log16: 'Бристоль', log17: 'Красное&Белое', log18: 'Пятёрочка', log19: 'Глобус', log20: 'Ozon' };
+const brands = Object.keys(catalog);
+const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'позиция' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'позиции' : 'позиций');
+const online = !!import.meta.env.PUBLIC_FORM_ENDPOINT;
 const stepImg = ['sea.webp', 'ice.webp', 'plant-2.webp', 'plant-1.webp', 'barrels.webp', 'assort-2.webp'];
 const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection', 'Продукция'], ['#species', 'Икра'], ['#geo', 'География'], ['#career', 'Карьера'], ['#contact', 'Контакты']];
 ---
 <header class="nav" id="nav">
   <div class="wrap row">
-    <a class="brand" href="#top" aria-label="Красное Золото"><img src={u('img/brand.webp')} alt="Красное Золото" width="150" height="150"></a>
-    <nav class="links" id="links">
+    <a class="brand" href="#top" aria-label="Красное Золото, наверх"><img src={u('img/brand-s.webp')} alt="" width="186" height="180"></a>
+    <nav class="links" id="links" aria-label="Разделы сайта">
       {links.map((l) => <a href={l[0]}>{l[1]}</a>)}
       <div class="mc"><a href="tel:+74951282424">+7 (495) 128-24-24</a><a href="mailto:info@redgold.ru">info@redgold.ru</a></div>
     </nav>
-    <a class="btn sm" href="#contact">Прайс-лист</a>
-    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+    <a class="btn sm" href="#request">Прайс-лист</a>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
@@ -35,19 +40,19 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   <div class="wrap hg">
     <div class="ht">
       <div class="eyebrow">группа компаний · с 1997 года</div>
-      <h1 >История изысканного вкуса длиною в <em>четверть века</em></h1>
+      <h1>История изысканного вкуса длиною в <em>четверть века</em></h1>
       <p class="sub">Свежая красная икра из рыбы, выловленной у берегов Камчатки и Сахалина. Без заморозки и пастеризации, с контролем качества на каждом этапе.</p>
-      <div class="cta"><a class="btn" href="#contact">Получить прайс-лист</a><a class="btn ghost" href="#collection">Смотреть продукцию</a></div>
+      <div class="cta"><a class="btn" href="#request">Получить прайс-лист</a><a class="btn ghost" href="#collection">Смотреть продукцию</a></div>
     </div>
   </div>
 </section>
 
 <section class="stats">
   <div class="wrap nums">
-    <div class="num"><b data-from="1990" data-to="1997">1997</b><span>год основания</span></div>
-    <div class="num"><b data-to="25" data-suf="+">25+</b><span>лет на рынке</span></div>
-    <div class="num"><b data-to="18">18</b><span>городов присутствия</span></div>
-    <div class="num"><b data-to="12">12</b><span>месяцев срок годности</span></div>
+    <div class="num"><i class="vh">1997</i><b aria-hidden="true" data-from="1990" data-to="1997">1997</b><span>год основания</span></div>
+    <div class="num"><i class="vh">25+</i><b aria-hidden="true" data-to="25" data-suf="+">25+</b><span>лет на рынке</span></div>
+    <div class="num"><i class="vh">18</i><b aria-hidden="true" data-to="18">18</b><span>городов присутствия</span></div>
+    <div class="num"><i class="vh">12</i><b aria-hidden="true" data-to="12">12</b><span>месяцев срок годности</span></div>
   </div>
 </section>
 
@@ -67,13 +72,13 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   <div class="wrap">
     <div class="eyebrow rv">наш главный принцип</div>
     <h2 class="rv">От улова до <em>полки</em></h2>
-    <p class="swipe-hint" aria-hidden="true">Листайте → · нажмите на карточку</p>
+    <div class="rail-h"><p class="swipe-hint">Нажмите на карточку</p><span class="rail-b"><button type="button" data-rail="-1" aria-label="Предыдущие этапы">←</button><button type="button" data-rail="1" aria-label="Следующие этапы">→</button></span></div>
     <div class="steps">
       {steps.map((s, i) => (
-        <button type="button" class="flip rv" aria-pressed="false" aria-label={`${s[0]}: подробнее`}>
+        <button type="button" class="flip rv" aria-pressed="false">
           <span class="fi">
-            <span class="ff"><img src={u(`img/${stepImg[i]}`)} alt="" loading="lazy" width="900" height="643"><span class="fcap"><b>{String(i + 1).padStart(2, '0')}</b><h3>{s[0]}</h3><small>{s[1]}</small></span><i class="fhint" aria-hidden="true">↻</i></span>
-            <span class="fb"><b>{String(i + 1).padStart(2, '0')}</b><strong class="fh">{s[0]}</strong><small>{s[1]}</small><p>{s[2]}</p></span>
+            <span class="ff" aria-hidden="true"><img src={u(`img/${stepImg[i]}`)} alt="" loading="lazy" width="900" height="643"><span class="fcap"><b>{String(i + 1).padStart(2, '0')}</b><strong class="fh">{s[0]}</strong><small>{s[1]}</small></span><i class="fhint" aria-hidden="true">↻</i></span>
+            <span class="fb"><b>{String(i + 1).padStart(2, '0')}</b><strong class="fh">{s[0]}</strong><small>{s[1]}</small><span class="fp">{s[2]}</span></span>
           </span>
         </button>
       ))}
@@ -83,12 +88,13 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section id="collection" class="alt">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow rv">продукция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#contact">Запросить прайс-лист</a></div>
+    <div class="head"><div><div class="eyebrow rv">продукция</div><h2 class="rv">Вся линейка <em>продукции</em></h2></div><a class="btn rv" href="#request">Запросить прайс-лист</a></div>
+    <nav class="bnav" aria-label="Бренды">{brands.map((g, i) => <a href={`#brand-${i}`}>{g} <small>{catalog[g].length}</small></a>)}</nav>
   </div>
   <figure class="bleed rv">
     <img src={u('img/assort.webp')} alt="Ассортимент «Красное Золото»: банки, консервы, бочонок и подарочный ящик" loading="lazy" width="2000" height="780">
   </figure>
-  {Object.keys(catalog).map((g, i) => (
+  {brands.map((g, i) => (
     <div class="bpane" id={`brand-${i}`} data-pane={i}>
       <div class={`bhero${i === 1 ? ' rt' : ''}`}>
         <picture class="sc-img"><source media="(max-width:760px)" srcset={u(`img/${bh[i].img}-m.webp`)}><img src={u(`img/${bh[i].img}.webp`)} alt={`${g}: продукция`} loading="lazy" width="1920" height="1080"></picture>
@@ -100,10 +106,10 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       </div>
       <div class="bcards" style={`--cbg:url(${u("img/card-bg.webp")})`}>
         <div class="wrap">
-          <p class="swipe-hint" aria-hidden="true">{catalog[g].length} позиций · листайте →</p>
+          <div class="rail-h"><p class="swipe-hint">{catalog[g].length} {plural(catalog[g].length)}</p><span class="rail-b"><button type="button" data-rail="-1" aria-label={`${g}: предыдущие товары`}>←</button><button type="button" data-rail="1" aria-label={`${g}: следующие товары`}>→</button></span></div>
           <div class="grid cgrid">
             {catalog[g].map((p) => (
-              <a class="card" href="#contact" data-pm data-src={u(`img/${p[0]}`)} data-t={p[1]} data-w={p[2]} data-p={p[3]} data-b={g} data-nf={p[0] === 'cat-29.webp' ? '1' : ''}><div class="im"><img src={u(`img/${p[0]}`)} alt={`${p[1]}, ${p[2]}`} loading="lazy" width="520" height="520"><i class="w">{p[2]}</i></div><b>{p[1]}</b><span>{p[3]}</span></a>
+              <button type="button" class="card" aria-haspopup="dialog" data-pm data-src={u(`img/${p[0]}`)} data-t={p[1]} data-w={p[2]} data-p={p[3]} data-b={g} data-nf={p[0] === 'cat-29.webp' ? '1' : ''}><span class="im"><img src={u(`img/${p[0].replace(".webp", "-s.webp")}`)} alt="" loading="lazy" decoding="async" width="512" height="384"><i class="w">{p[2]}</i></span><b>{p[1]}</b><span class="pk">{p[3]}</span></button>
             ))}
           </div>
         </div>
@@ -115,7 +121,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <dialog id="pm" class="pm" aria-labelledby="pm-t">
   <div class="pm-box">
-    <button class="pm-x" type="button" aria-label="Закрыть" data-pm-close>×</button>
+    <button class="pm-x" type="button" aria-label="Закрыть" data-pm-close><span aria-hidden="true">×</span></button>
     <div class="pm-im" style={`--cbg:url(${u("img/card-bg.webp")})`}><img id="pm-img" alt="" width="800" height="600"></div>
     <div class="pm-tx">
       <div class="eyebrow" id="pm-b"></div>
@@ -125,7 +131,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
         {facts.map((f) => (<div><dt>{f[0]}</dt><dd>{f[1]}</dd></div>))}
       </dl>
       <div class="pm-act">
-        <a class="btn" href="#contact" data-pm-close>Запросить прайс-лист</a>
+        <a class="btn" href="#request" id="pm-ask">Узнать о товаре</a>
         <span class="pm-nav"><button type="button" aria-label="Предыдущий товар" data-pm-prev>←</button><span class="pm-count" id="pm-n"></span><button type="button" aria-label="Следующий товар" data-pm-next>→</button></span>
       </div>
     </div>
@@ -155,7 +161,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 </section>
 
 <section class="band tall">
-  <img src={u('img/band.webp')} alt="" loading="lazy" width="2000" height="1125">
+  <img src={u('img/band.webp')} srcset={`${u('img/band-m.webp')} 1200w, ${u('img/band.webp')} 2000w`} sizes="(max-width:760px) 105svh, 100vw" alt="" loading="lazy" width="2000" height="1125">
   <div class="t rv"><div class="eyebrow">Камчатка · Сахалин</div><h2>Каждая банка — из <em>свежего улова</em></h2></div>
   <div class="credit">Камчатка. Фото: kuhnmi, Wikimedia Commons, CC BY 2.0</div>
 </section>
@@ -164,9 +170,9 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   <div class="wrap">
     <div class="eyebrow rv">география присутствия</div>
     <h2 class="rv">От Камчатки до <em>Лимы</em></h2>
-    <div class="map rv" id="map"><img src={u('img/map.png')} alt="Карта присутствия" loading="lazy"></div>
-    <p class="note"><span class="hv">Наведите на точку, чтобы увидеть город</span><span class="tc">Нажмите на точку, чтобы увидеть город</span></p>
-    <ul class="cities rv">{points.map((c) => <li>{c[0]}</li>)}</ul>
+    <div class="map rv" id="map"><img src={u('img/map.webp')} alt="Карта мира с городами присутствия" loading="lazy" width="1600" height="866"></div>
+    <p class="note"><span class="by-hover">Наведите на точку, чтобы увидеть город</span><span class="by-tap">Нажмите на точку или название города</span></p>
+    <ul class="cities rv">{points.map((c, i) => <li><button type="button" data-city={i} aria-pressed="false">{c[0]}</button></li>)}</ul>
   </div>
 </section>
 
@@ -176,16 +182,16 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <h2 class="rv">Что <em>происходит</em></h2>
     <div class="news">
       {news.map((n, i) => (
-        <article class={`nw rv${i === 0 ? ' big' : ''}`}><div class="im"><img src={u(n[0])} alt={n[2]} loading="lazy" width="1280" height="853"></div><div class="tx"><time>{n[1]}</time><h3>{n[2]}</h3><p>{n[3]}</p></div></article>
+        <article class={`nw rv${i === 0 ? ' big' : ''}`}><div class="im"><img src={u(n[0])} srcset={`${u(n[0].replace(".webp", "-s.webp"))} 800w, ${u(n[0])} 1280w`} sizes={i === 0 ? "(max-width:900px) 160vw, 700px" : "(max-width:560px) 92vw, 420px"} alt="" loading="lazy" width="1280" height="853"></div><div class="tx"><time>{n[1]}</time><h3>{n[2]}</h3><p>{n[3]}</p></div></article>
       ))}
     </div>
     <div class="evs">
       <div class="eyebrow rv">с турниров</div>
       <div class="strip s4e">
-        <figure class="rv"><img src={u('img/ev-1.webp')} alt="Награждение на закрытии гольф-сезона FINAL SWING 2024" loading="lazy" width="1000" height="667"></figure>
-        <figure class="rv"><img src={u('img/ev-2.webp')} alt="Гольф-турнир, тренировочное поле" loading="lazy" width="1000" height="667"></figure>
-        <figure class="rv"><img src={u('img/ev-3.webp')} alt="Участники гольф-турнира" loading="lazy" width="1000" height="667"></figure>
-        <figure class="rv"><img src={u('img/ev-4.webp')} alt="Банки «Красное Золото» на гольф-турнире" loading="lazy" width="1000" height="667"></figure>
+        <figure class="rv"><img src={u('img/ev-1-s.webp')} alt="Награждение на закрытии гольф-сезона FINAL SWING 2024" loading="lazy" width="1000" height="667"></figure>
+        <figure class="rv"><img src={u('img/ev-2-s.webp')} alt="Гольф-турнир, тренировочное поле" loading="lazy" width="1000" height="667"></figure>
+        <figure class="rv"><img src={u('img/ev-3-s.webp')} alt="Участники гольф-турнира" loading="lazy" width="1000" height="667"></figure>
+        <figure class="rv"><img src={u('img/ev-4-s.webp')} alt="Банки «Красное Золото» на гольф-турнире" loading="lazy" width="1000" height="667"></figure>
       </div>
     </div>
   </div>
@@ -193,15 +199,15 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section class="part">
   <div class="wrap"><div class="eyebrow rv">нам доверяют</div>
-    <div class="logos" id="logos">{logos.map((f) => (<div><img src={u(`img/partners/${f}`)} alt="" loading="lazy"></div>))}</div>
+    <div class="logos" id="logos">{logos.map((f) => (<div class={/^log(6|11)\./.test(f) ? "lt" : ""}><img src={u(`img/partners/${f}`)} alt={logoAlt[f.replace(".png", "")] || ""} loading="lazy" width="220" height="110"></div>))}</div>
   </div>
 </section>
 
 <section id="career">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow rv">карьера</div><h2 class="rv">Уверенное движение <em>вверх</em></h2></div><a class="btn rv" href="mailto:info@redgold.ru?subject=Резюме">Направить резюме</a></div>
+    <div class="head"><div><div class="eyebrow rv">карьера</div><h2 class="rv">Уверенное движение <em>вверх</em></h2></div><a class="btn rv" href="mailto:info@redgold.ru?subject=%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5">Направить резюме</a></div>
     <p class="lead rv">Мы предлагаем интересную работу в динамично развивающейся компании.</p>
-    <a class="btn rv mob-only" href="mailto:info@redgold.ru?subject=Резюме">Направить резюме</a>
+    <a class="btn rv mob-only" href="mailto:info@redgold.ru?subject=%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5">Направить резюме</a>
   </div>
   <figure class="bleed rv">
     <img src={u('img/team.webp')} alt="Команда «Красного Золота» на переговорах" loading="lazy" width="2000" height="900">
@@ -222,21 +228,48 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       <div class="lab">отдел продаж</div><a class="bigl" href="tel:+74951282424">+7 (495) 128-24-24</a><a class="bigl" href="tel:+79017599454">+7 (901) 759-94-54</a>
       <div class="lab">отдел качества</div><a class="bigl" href="tel:+74951282424,176">+7 (495) 128-24-24, доб. 176</a>
       <div class="lab">почта</div><a class="bigl" href="mailto:info@redgold.ru">info@redgold.ru</a>
-      <div class="lab">адрес</div><span class="bigl">111673, Москва, ул. Салтыковская, д. 8</span>
+      <div class="lab">адрес</div><span class="bigl">111673, Москва, ул.&nbsp;Салтыковская, д.&nbsp;8</span>
     </div>
-    <div class="rv">
-      <p class="hint">Мы работаем только с юридическими лицами и ИП.</p>
-      <form id="f">
-        <select aria-label="Форма организации"><option>Юр. лицо</option><option>ИП</option></select><input placeholder="Имя" name="name" autocomplete="name" required><input type="tel" placeholder="Телефон" name="tel" autocomplete="tel" inputmode="tel" required><input type="email" placeholder="Email" name="email" autocomplete="email" inputmode="email"><input placeholder="Город или регион" name="city" autocomplete="address-level2"><select aria-label="Планируемый объём закупки"><option value="">Планируемый объём закупки</option><option>от 300 000 руб.</option><option>до 500 000 руб.</option><option>от 500 000 руб.</option></select><textarea placeholder="Дополнительная информация"></textarea>
-        <button class="btn" type="submit">Отправить</button>
-        <p class="hint">В этой версии форма никуда не отправляется.</p>
+    <div id="request">
+     <div class="rv">
+      <!-- без JS форма открывает почтовую программу штатным способом браузера -->
+      <form id="f" action="mailto:info@redgold.ru" method="post" enctype="text/plain">
+        <h3>Запрос прайс-листа</h3>
+        <p class="hint">Мы работаем только с юридическими лицами и ИП.</p>
+        <div class="fi-box" id="fi" tabindex="-1" hidden>
+          <b>Товары в запросе: <span id="fi-n"></span></b>
+          <ul id="fi-l"></ul>
+        </div>
+        <div class="fl"><label for="f-org">Форма организации</label><select id="f-org" name="org"><option>Юр. лицо</option><option>ИП</option></select></div>
+        <div class="fl"><label for="f-name">Имя <i aria-hidden="true">*</i></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="fe" id="e-name"></p></div>
+        <div class="fl"><label for="f-tel">Телефон <i aria-hidden="true">*</i></label><input id="f-tel" type="tel" name="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required aria-describedby="e-tel"><p class="fe" id="e-tel"></p></div>
+        <div class="fl"><label for="f-email">Email</label><input id="f-email" type="email" name="email" placeholder="name@company.ru" autocomplete="email" inputmode="email" aria-describedby="e-email"><p class="fe" id="e-email"></p></div>
+        <div class="fl"><label for="f-city">Город или регион</label><input id="f-city" name="city" autocomplete="address-level2"></div>
+        <div class="fl"><label for="f-vol">Планируемый объём закупки</label><select id="f-vol" name="volume"><option value="">Не указан</option><option>от 300 000 руб.</option><option>до 500 000 руб.</option><option>от 500 000 руб.</option></select></div>
+        <div class="fl wide"><label for="f-msg">Дополнительная информация</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+        <div class="fl wide"><label class="agree"><input id="f-agree" type="checkbox" name="agree" value="да" required aria-describedby="e-agree"><span>Согласен на обработку персональных данных для ответа на запрос <i aria-hidden="true">*</i></span></label><p class="fe" id="e-agree"></p></div>
+        <input class="hp-f" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fl wide fsend">
+          <button class="btn" type="submit" id="f-go">{online ? 'Отправить' : 'Подготовить письмо'}</button>
+          {!online && <p class="hint">Откроется ваша почтовая программа с готовым письмом на info@redgold.ru.</p>}
+          <p class="fe" id="e-send" role="alert"></p>
+        </div>
       </form>
-      <div class="thanks" id="ok">Спасибо за заявку. Мы свяжемся с Вами в ближайшее время.</div>
+      <div class="sent" id="ok" tabindex="-1" hidden>Спасибо за заявку. Мы свяжемся с Вами в ближайшее время.</div>
+      <div class="sent" id="step" tabindex="-1" aria-labelledby="step-t" role="group" hidden>
+        <h3 id="step-t">Остался один шаг: отправьте подготовленное письмо</h3>
+        <p>Нажмите «Отправить» в почтовой программе. Если она не открылась, скопируйте текст и отправьте его на <a href="mailto:info@redgold.ru">info@redgold.ru</a> или позвоните нам.</p>
+        <div class="sent-act"><a class="btn" id="step-open" href="mailto:info@redgold.ru">Открыть письмо</a><button class="btn ghost" type="button" id="step-copy">Скопировать текст</button><a class="btn ghost" href="tel:+74951282424">+7 (495) 128-24-24</a></div>
+        <p class="hint" id="step-st" role="status"></p>
+        <pre id="step-txt" tabindex="0" aria-label="Текст письма"></pre>
+        <button class="lnk" type="button" id="step-back">Изменить данные</button>
+      </div>
+     </div>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap fr"><img src={u('img/logo.webp')} alt="Красное Золото" width="120" height="120" loading="lazy"><div>©2022–2026 Северо-Восточная Компания. Неофициальный концепт нового сайта, сделан для себя.</div></div>
+  <div class="wrap fr"><img src={u('img/logo-s.webp')} alt="Красное Золото" width="120" height="120" loading="lazy"><div>©2022–2026 Северо-Восточная Компания. Неофициальный концепт нового сайта, сделан для себя.</div></div>
 </footer>

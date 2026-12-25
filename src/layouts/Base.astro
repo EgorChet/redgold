@@ -3,12 +3,14 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/ds.css';
 import { u } from '../lib/url.js';
-const { title = 'Красное Золото — красная икра Камчатки и Сахалина, оптом', description = 'Красная икра «Красное Золото»: горбуша, кета, нерка, кижуч, чавыча. Свежая, без заморозки и пастеризации, своя лаборатория, поставки в сети с 1997 года.' } = Astro.props;
+const { title = 'Красное Золото — красная икра Камчатки и Сахалина, оптом', description = 'Красная икра «Красное Золото»: горбуша, кета, нерка, кижуч, чавыча. Свежая, без заморозки и пастеризации, своя лаборатория, поставки в сети с 1997 года.' , noindex = false } = Astro.props;
+const fontFace = (f, range) => `@font-face{font-family:Manrope;src:url(${u('fonts/' + f)}) format("woff2");font-weight:200 800;font-display:swap;unicode-range:${range}}`;
+const fonts = fontFace('manrope-cyrillic-wght-normal.woff2', 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116') + fontFace('manrope-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 const SITE = (process.env.SITE_URL || 'https://redgold.ru').replace(/\/$/, '');
 const ld = JSON.stringify([{
   '@context': 'https://schema.org', '@type': 'WebSite', name: 'Красное Золото', url: SITE + '/', inLanguage: 'ru',
 }, {
-  '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', logo: SITE + '/img/logo.webp', image: SITE + '/img/hero.webp', description, name: 'Красное Золото', alternateName: 'Северо-Восточная Компания',
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#org', logo: SITE + '/img/logo.webp', image: SITE + '/img/og.jpg', description, name: 'Красное Золото', alternateName: 'Северо-Восточная Компания',
   url: 'https://redgold.ru', foundingDate: '1997', telephone: '+7 495 128-24-24', email: 'info@redgold.ru',
   address: { '@type': 'PostalAddress', streetAddress: 'ул. Салтыковская, д. 8', addressLocality: 'Москва', postalCode: '111673', addressCountry: 'RU' },
 }]);
@@ -20,25 +22,29 @@ const ld = JSON.stringify([{
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href={SITE + '/'}>
+<meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'}>
+{!noindex && <link rel="canonical" href={SITE + '/'}>}
 <meta name="theme-color" content="#1f1f1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content={SITE + '/img/hero.webp'}>
+<meta property="og:image" content={SITE + '/img/og.jpg'}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ассортимент икры «Красное Золото»">
 <meta property="og:url" content={SITE + '/'}>
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Красное Золото">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href={u('img/logo.webp')}>
+<link rel="icon" type="image/png" sizes="48x48" href={u('img/icon-48.png')}>
+<link rel="icon" type="image/png" sizes="192x192" href={u('img/icon-192.png')}>
+<link rel="apple-touch-icon" href={u('img/icon-180.png')}>
 <link rel="preload" href={u('fonts/manrope-cyrillic-wght-normal.woff2')} as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href={u('fonts/fonts.css')}>
-<script type="application/ld+json" set:html={ld}></script>
+<style is:inline set:html={fonts}></style>
+{!noindex && <script type="application/ld+json" is:inline set:html={ld}></script>}
+<noscript><style is:inline>#ld,.rail-b{display:none!important}.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-<div id="ld"><i class="p t"></i><i class="p b"></i><div class="mid"><img src={u('img/logo.webp')} alt="" width="200" height="200"><span class="ln"></span></div></div>
 <slot />
-<script>import '../scripts/main.js';</script>
 </body>
 </html>

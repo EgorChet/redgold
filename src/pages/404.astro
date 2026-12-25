@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url.js';
+const home = u('');
+---
+<Base title="Страница не найдена — Красное Золото" noindex>
+<main class="nf">
+  <a href={home} aria-label="Красное Золото, на главную"><img src={u('img/logo-s.webp')} alt="" width="120" height="120"></a>
+  <div class="eyebrow">ошибка 404</div>
+  <h1>Такой страницы <em>нет</em></h1>
+  <p>Возможно, ссылка устарела. Всё о продукции и контакты — на главной странице.</p>
+  <div class="cta"><a class="btn" href={home}>На главную</a><a class="btn ghost" href={`${home}#collection`}>Смотреть продукцию</a></div>
+</main>
+</Base>
