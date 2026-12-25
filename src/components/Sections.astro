@@ -7,8 +7,8 @@ import { catalog, facts } from '../data/catalog.js';
 const dir = path.join(process.cwd(), 'public', 'img', 'partners');
 const logos = fs.readdirSync(dir).filter((f) => f.endsWith('.webp')).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 const bh = [
-  { img: 'bh-rg', eyebrow: 'премиум класс', text: '«Красное золото» — икра премиум класса, которая отличается идеальной структурой икринок, отборными зернами и изысканным вкусом. Неповторимые вкусовые качества и аромат создаются благодаря уникальной рецептуре со сбалансированным содержанием соли.' },
-  { img: 'bh-tung', eyebrow: 'более 15 лет', text: '«Тунгутун» — икра, насыщенный вкус которой вот уже более 15 лет создаёт праздничное настроение. Эксклюзивная технология производства и обработки икры лососевых рыб позволяет создавать идеальное сочетание цены и качества.' },
+  { img: 'bh-rg', eyebrow: 'премиум-класс', text: '«Красное Золото» — икра премиум-класса, которая отличается идеальной структурой икринок, отборными зёрнами и изысканным вкусом. Неповторимые вкусовые качества и аромат создаются благодаря уникальной рецептуре со сбалансированным содержанием соли.' },
+  { img: 'bh-tung', eyebrow: 'более 15 лет', text: '«Тунгутун» — икра, насыщенный вкус которой вот уже более 15 лет создаёт праздничное настроение. Эксклюзивная технология производства и обработки икры лососёвых рыб позволяет создавать идеальное сочетание цены и качества.' },
   { img: 'bh-priv', eyebrow: 'под вашей маркой', text: 'Продукция компаний-партнёров, выпускаемая группой компаний «Красное Золото» под частными марками.' },
 ];
 // подписи к логотипам сетей: что изображено на файле
@@ -22,12 +22,12 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 <header class="nav" id="nav">
   <div class="wrap row">
     <a class="brand" href="#top" aria-label="Красное Золото, наверх"><img src={u('img/brand-s.webp')} alt="" width="186" height="180"></a>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
     <nav class="links" id="links" aria-label="Разделы сайта">
       {links.map((l) => <a href={l[0]}>{l[1]}</a>)}
       <div class="mc"><a href="tel:+74951282424">+7 (495) 128-24-24</a><a href="mailto:info@redgold.ru">info@redgold.ru</a></div>
     </nav>
     <a class="btn sm" href="#request">Прайс-лист</a>
-    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
@@ -62,7 +62,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
     <div class="rv">
       <div class="eyebrow">премиальный стандарт</div>
       <h2>Мы контролируем каждый <em>этап</em></h2>
-      <p>От отбора сырья до выпуска готового продукта. Икру делают из свежей рыбы прямо в местах вылова, без заморозки, пастеризации и термообработки — поэтому сохраняются все полезные свойства.</p>
+      <p>От отбора сырья до выпуска готового продукта. Икру делают из свежей рыбы прямо в местах вылова, без заморозки, пастеризации и термообработки&nbsp;— поэтому сохраняются все полезные свойства.</p>
       <ul class="chips"><li>Свежая икра без заморозки</li><li>Собственная лаборатория</li><li>Поставки в федеральные сети</li></ul>
     </div>
   </div>
@@ -97,7 +97,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
   {brands.map((g, i) => (
     <div class="bpane" id={`brand-${i}`} data-pane={i}>
       <div class={`bhero${i === 1 ? ' rt' : ''}`}>
-        <picture class="sc-img"><source media="(max-width:760px)" srcset={u(`img/${bh[i].img}-m.webp`)}><img src={u(`img/${bh[i].img}.webp`)} alt={`${g}: продукция`} loading="lazy" width="1920" height="1080"></picture>
+        <picture class="sc-img"><source media="(max-width:960px)" srcset={`${u(`img/${bh[i].img}-m.webp`)} 960w, ${u(`img/${bh[i].img}.webp`)} 1920w`} sizes="100vw"><img src={u(`img/${bh[i].img}.webp`)} alt={`${g}: продукция`} loading="lazy" width="1920" height="1080"></picture>
         <div class="wrap sc-tx"><div>
           <div class="eyebrow">{bh[i].eyebrow}</div>
           <h2>{g}</h2>
@@ -162,7 +162,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
 
 <section class="band tall">
   <img src={u('img/band.webp')} srcset={`${u('img/band-m.webp')} 1200w, ${u('img/band.webp')} 2000w`} sizes="(max-width:760px) 105svh, 100vw" alt="" loading="lazy" width="2000" height="1125">
-  <div class="t rv"><div class="eyebrow">Камчатка · Сахалин</div><h2>Каждая банка — из <em>свежего улова</em></h2></div>
+  <div class="t rv"><div class="eyebrow">Камчатка · Сахалин</div><h2>Каждая банка&nbsp;— из <em>свежего улова</em></h2></div>
   <div class="credit">Камчатка. Фото: kuhnmi, Wikimedia Commons, CC BY 2.0</div>
 </section>
 
@@ -226,7 +226,7 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
       <div class="eyebrow">контакты</div>
       <h2>Работаем с <em>бизнесом</em></h2>
       <div class="lab">отдел продаж</div><a class="bigl" href="tel:+74951282424">+7 (495) 128-24-24</a><a class="bigl" href="tel:+79017599454">+7 (901) 759-94-54</a>
-      <div class="lab">отдел качества</div><a class="bigl" href="tel:+74951282424,176">+7 (495) 128-24-24, доб. 176</a>
+      <div class="lab">отдел качества</div><a class="bigl" href="tel:+74951282424,176">+7 (495) 128-24-24, доб.&nbsp;176</a>
       <div class="lab">почта</div><a class="bigl" href="mailto:info@redgold.ru">info@redgold.ru</a>
       <div class="lab">адрес</div><span class="bigl">111673, Москва, ул.&nbsp;Салтыковская, д.&nbsp;8</span>
     </div>
@@ -248,8 +248,8 @@ const links = [['#standard', 'О нас'], ['#path', 'Путь'], ['#collection'
         <div class="fl"><label for="f-city">Город или регион</label><input id="f-city" name="city" autocomplete="address-level2"></div>
         <div class="fl"><label for="f-vol">Планируемый объём закупки</label><select id="f-vol" name="volume"><option value="">Не указан</option><option>от 300 000 руб.</option><option>до 500 000 руб.</option><option>от 500 000 руб.</option></select></div>
         <div class="fl wide"><label for="f-msg">Дополнительная информация</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-        <div class="fl wide"><label class="agree"><input id="f-agree" type="checkbox" name="agree" value="да" required aria-describedby="e-agree"><span>Согласен на обработку персональных данных для ответа на запрос <i aria-hidden="true">*</i></span></label><p class="fe" id="e-agree"></p></div>
-        <input class="hp-f" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fl wide"><label class="agree"><input id="f-agree" type="checkbox" name="agree" value="да" required aria-describedby="e-agree"><span>Согласен на обработку персональных данных для ответа на&nbsp;запрос&nbsp;<i aria-hidden="true">*</i></span></label><p class="fe" id="e-agree"></p></div>
+        <input class="hp-f" name="rg_extra" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="fl wide fsend">
           <button class="btn" type="submit" id="f-go">{online ? 'Отправить' : 'Подготовить письмо'}</button>
           {!online && <p class="hint">Откроется ваша почтовая программа с готовым письмом на info@redgold.ru.</p>}
