@@ -36,6 +36,11 @@ function setMenu(open) {
   $$('.skip, main, footer').forEach((el) => { el.inert = open; }); // фокус остаётся в шапке и меню
   lockPage(open);
 }
+// «К содержанию»: фокус ставим на время. С постоянным tabindex клик по тексту и Tab уводили бы в начало страницы
+$('.skip').addEventListener('click', () => {
+  const m = $('#top'); m.tabIndex = -1; m.focus({ preventScroll: true });
+  m.addEventListener('blur', () => m.removeAttribute('tabindex'), { once: true });
+});
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 // любая ссылка шапки (меню, логотип, «Прайс-лист») закрывает меню и отпускает прокрутку
 nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
@@ -72,7 +77,7 @@ if (!CALM) $$('.num b').forEach((el) => {
       cancelAnimationFrame(raf);
       (function f(now) {
         if (my !== tok) return;
-        const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 4);
+        const p = Math.min(1, Math.max(0, (now - t0) / dur)), k = 1 - Math.pow(1 - p, 4);
         el.textContent = Math.round(from + (to - from) * k) + (p >= 1 ? suf : '');
         if (p < 1) raf = requestAnimationFrame(f);
       })(t0);
